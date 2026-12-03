@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+media/
+staticfiles/
+
+# Node
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local browser automation artifacts
+.playwright-mcp/
+frontend/test-results/
+frontend/playwright-report/
+
+# Seed build artifacts
+backend/scripts/*.log
+backend/scripts/build_vi_report.json
+backend/scripts/.cache/
+backend/scripts/enrich_vi_report.json
+
+# Demo video (generated media; regenerate with demo-video/tools/*)
+demo-video/node_modules/
+demo-video/out/
+demo-video/public/clips/
+demo-video/public/voice/
+demo-video/tools/.auth.json
+demo-video/*.log
+

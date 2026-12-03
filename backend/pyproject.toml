@@ -1,0 +1,51 @@
+[project]
+name = "readspace-backend"
+version = "0.1.0"
+description = "ReadSpace REST API (Django modular monolith)"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    # Web framework (5.2 is the current LTS line)
+    "django>=5.2.19,<5.3",
+    # REST API toolkit
+    "djangorestframework>=3.18.3,<3.19",
+    # JWT access/refresh tokens with rotation + blacklist
+    "djangorestframework-simplejwt>=5.5.1,<5.6",
+    # Declarative list filtering
+    "django-filter>=26.2,<27",
+    # OpenAPI schema + Swagger UI
+    "drf-spectacular>=0.30.0,<0.31",
+    # Explicit CORS allowlist for the SPA
+    "django-cors-headers>=4.9.0,<5",
+    # Parse DATABASE_URL
+    "dj-database-url>=3.1.2,<4",
+    # PostgreSQL driver (binary wheels for easy local setup)
+    "psycopg[binary]>=3.3.9,<3.4",
+    # Load .env in development
+    "python-dotenv>=1.2.4,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pillow>=12,<14",
+    "pytest>=9.2.0,<10",
+    "pytest-django>=4.14.0,<5",
+    "ruff>=0.15",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = "-q --reuse-db"
+testpaths = ["apps"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["**/migrations/**"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+ignore = ["E501"]

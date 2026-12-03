@@ -1,0 +1,2208 @@
+openapi: 3.0.3
+info:
+  title: ReadSpace API
+  version: 1.0.0
+  description: REST API for ReadSpace — a personal reading platform.
+paths:
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+        '401':
+          description: Invalid credentials
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+          description: ''
+  /api/v1/authors/:
+    get:
+      operationId: authors_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - catalog
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuthorList'
+          description: ''
+  /api/v1/books/:
+    get:
+      operationId: books_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+        description: Category slug or id
+      - in: query
+        name: language
+        schema:
+          type: string
+        description: ISO 639-1 language code
+      - in: query
+        name: ordering
+        schema:
+          type: string
+          enum:
+          - -created_at
+          - title
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: search
+        schema:
+          type: string
+        description: Title, author or ISBN (accent-insensitive)
+      tags:
+      - catalog
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBookListList'
+          description: ''
+  /api/v1/books/{id}/:
+    get:
+      operationId: books_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this book.
+        required: true
+      tags:
+      - catalog
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookDetail'
+          description: ''
+  /api/v1/categories/:
+    get:
+      operationId: categories_list
+      tags:
+      - catalog
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/categories/shelves/:
+    get:
+      operationId: categories_shelves_retrieve
+      description: Every category with its first books — one request renders the Discover
+        shelves.
+      parameters:
+      - in: query
+        name: per
+        schema:
+          type: integer
+        description: Books per shelf (1-16, default 10)
+      tags:
+      - catalog
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/dashboard/summary/:
+    get:
+      operationId: dashboard_summary_retrieve
+      tags:
+      - insights
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/goals/:
+    get:
+      operationId: goals_list
+      parameters:
+      - in: query
+        name: is_archived
+        schema:
+          type: boolean
+      - in: query
+        name: metric
+        schema:
+          type: string
+          enum:
+          - BOOKS
+          - MINUTES
+          - PAGES
+        description: |-
+          * `BOOKS` - Sách
+          * `PAGES` - Trang
+          * `MINUTES` - Phút
+      - in: query
+        name: period
+        schema:
+          type: string
+          enum:
+          - MONTHLY
+          - WEEKLY
+        description: |-
+          * `WEEKLY` - Hằng tuần
+          * `MONTHLY` - Hằng tháng
+      tags:
+      - goals
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReadingGoal'
+          description: ''
+    post:
+      operationId: goals_create
+      tags:
+      - goals
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReadingGoalRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReadingGoalRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReadingGoalRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingGoal'
+          description: ''
+  /api/v1/goals/{id}/:
+    get:
+      operationId: goals_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this reading goal.
+        required: true
+      tags:
+      - goals
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingGoal'
+          description: ''
+    patch:
+      operationId: goals_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this reading goal.
+        required: true
+      tags:
+      - goals
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReadingGoalRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedReadingGoalRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedReadingGoalRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingGoal'
+          description: ''
+    delete:
+      operationId: goals_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this reading goal.
+        required: true
+      tags:
+      - goals
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/health/:
+    get:
+      operationId: health_retrieve
+      description: Application liveness.
+      tags:
+      - system
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/health/db/:
+    get:
+      operationId: health_db_retrieve
+      description: Database connectivity check.
+      tags:
+      - system
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/insights/activity/:
+    get:
+      operationId: insights_activity_retrieve
+      parameters:
+      - in: query
+        name: period
+        schema:
+          type: string
+          enum:
+          - month
+          - week
+          - year
+      tags:
+      - insights
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/insights/calendar/:
+    get:
+      operationId: insights_calendar_retrieve
+      parameters:
+      - in: query
+        name: days
+        schema:
+          type: integer
+        description: Days back from today (7-400, default 365)
+      tags:
+      - insights
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/insights/highlights/:
+    get:
+      operationId: insights_highlights_retrieve
+      description: Data-backed observations; only those with enough evidence are returned.
+      tags:
+      - insights
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/insights/overview/:
+    get:
+      operationId: insights_overview_retrieve
+      parameters:
+      - in: query
+        name: period
+        schema:
+          type: string
+          enum:
+          - all
+          - month
+          - week
+          - year
+      tags:
+      - insights
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/journal/entries/:
+    get:
+      operationId: journal_entries_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: user_book
+        schema:
+          type: integer
+      tags:
+      - journal
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedJournalEntryList'
+          description: ''
+    post:
+      operationId: journal_entries_create
+      tags:
+      - journal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JournalEntryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/JournalEntryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/JournalEntryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+          description: ''
+  /api/v1/journal/entries/{id}/:
+    get:
+      operationId: journal_entries_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this journal entry.
+        required: true
+      tags:
+      - journal
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+          description: ''
+    patch:
+      operationId: journal_entries_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this journal entry.
+        required: true
+      tags:
+      - journal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedJournalEntryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedJournalEntryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedJournalEntryRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+          description: ''
+    delete:
+      operationId: journal_entries_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this journal entry.
+        required: true
+      tags:
+      - journal
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/journal/quotes/:
+    get:
+      operationId: journal_quotes_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: user_book
+        schema:
+          type: integer
+      tags:
+      - journal
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedQuoteList'
+          description: ''
+    post:
+      operationId: journal_quotes_create
+      tags:
+      - journal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuoteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuoteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+          description: ''
+  /api/v1/journal/quotes/{id}/:
+    get:
+      operationId: journal_quotes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this quote.
+        required: true
+      tags:
+      - journal
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+          description: ''
+    patch:
+      operationId: journal_quotes_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this quote.
+        required: true
+      tags:
+      - journal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedQuoteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedQuoteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedQuoteRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+          description: ''
+    delete:
+      operationId: journal_quotes_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this quote.
+        required: true
+      tags:
+      - journal
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/library/:
+    get:
+      operationId: library_list
+      parameters:
+      - in: query
+        name: ordering
+        schema:
+          type: string
+          enum:
+          - -added_at
+          - -progress
+          - -updated_at
+          - title
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: search
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - COMPLETED
+          - DROPPED
+          - PAUSED
+          - READING
+          - WANT_TO_READ
+        description: |-
+          * `WANT_TO_READ` - Muốn đọc
+          * `READING` - Đang đọc
+          * `COMPLETED` - Đã đọc xong
+          * `PAUSED` - Tạm dừng
+          * `DROPPED` - Bỏ dở
+      tags:
+      - library
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUserBookList'
+          description: ''
+    post:
+      operationId: library_create
+      tags:
+      - library
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserBookCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserBookCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserBookCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBook'
+          description: ''
+  /api/v1/library/{id}/:
+    get:
+      operationId: library_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user book.
+        required: true
+      tags:
+      - library
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBook'
+          description: ''
+    patch:
+      operationId: library_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user book.
+        required: true
+      tags:
+      - library
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserBookUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserBookUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserBookUpdateRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBook'
+          description: ''
+    delete:
+      operationId: library_destroy
+      description: Archive (soft-remove). Journal and quotes are kept.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user book.
+        required: true
+      tags:
+      - library
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/library/summary/:
+    get:
+      operationId: library_summary_retrieve
+      tags:
+      - library
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibrarySummary'
+          description: ''
+  /api/v1/reading-sessions/:
+    get:
+      operationId: reading_sessions_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - ACTIVE
+          - CANCELLED
+          - COMPLETED
+          - PAUSED
+        description: |-
+          * `ACTIVE` - Đang đọc
+          * `PAUSED` - Tạm dừng
+          * `COMPLETED` - Hoàn thành
+          * `CANCELLED` - Đã huỷ
+      - in: query
+        name: user_book
+        schema:
+          type: integer
+      tags:
+      - reading
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReadingSessionList'
+          description: ''
+    post:
+      operationId: reading_sessions_create
+      tags:
+      - reading
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartSessionRequest'
+            examples:
+              Start:
+                value:
+                  user_book_id: 17
+                  pages_start: 65
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StartSessionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StartSessionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingSession'
+          description: ''
+  /api/v1/reading-sessions/{id}/:
+    get:
+      operationId: reading_sessions_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - reading
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingSession'
+          description: ''
+  /api/v1/reading-sessions/{id}/cancel/:
+    post:
+      operationId: reading_sessions_cancel_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - reading
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingSession'
+          description: ''
+  /api/v1/reading-sessions/{id}/finish/:
+    post:
+      operationId: reading_sessions_finish_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - reading
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FinishSessionRequest'
+            examples:
+              Finish:
+                value:
+                  pages_end: 82
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FinishSessionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FinishSessionRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingSession'
+          description: ''
+  /api/v1/reading-sessions/{id}/pause/:
+    post:
+      operationId: reading_sessions_pause_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - reading
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingSession'
+          description: ''
+  /api/v1/reading-sessions/{id}/resume/:
+    post:
+      operationId: reading_sessions_resume_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          pattern: ^\d+$
+        required: true
+      tags:
+      - reading
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingSession'
+          description: ''
+  /api/v1/reading-sessions/active/:
+    get:
+      operationId: reading_sessions_active_retrieve
+      tags:
+      - reading
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingSession'
+          description: ''
+        '204':
+          description: No response body
+  /api/v1/users/me/:
+    get:
+      operationId: users_me_retrieve
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: users_me_partial_update
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+components:
+  schemas:
+    AuthResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+      required:
+      - access
+      - user
+    Author:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+      required:
+      - id
+      - name
+    AuthorRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+      required:
+      - name
+    BookCompact:
+      type: object
+      description: Embedded representation used by library, sessions, journal.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 300
+        subtitle:
+          type: string
+          maxLength: 300
+        authors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Author'
+          readOnly: true
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+          readOnly: true
+        cover_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        cover_color:
+          type: string
+          maxLength: 7
+        page_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+        language:
+          type: string
+          description: ISO 639-1 code, e.g. 'en', 'vi'
+          maxLength: 8
+      required:
+      - authors
+      - categories
+      - id
+      - title
+    BookDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 300
+        subtitle:
+          type: string
+          maxLength: 300
+        authors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Author'
+          readOnly: true
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+          readOnly: true
+        cover_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        cover_color:
+          type: string
+          maxLength: 7
+        page_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+        language:
+          type: string
+          description: ISO 639-1 code, e.g. 'en', 'vi'
+          maxLength: 8
+        published_date:
+          type: string
+          maxLength: 10
+        library_entry:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        original_title:
+          type: string
+          description: Title of the original work, for translated editions
+          maxLength: 300
+        cover_from_original:
+          type: boolean
+        source_url:
+          description: Where the edition metadata came from
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        description:
+          type: string
+        publisher:
+          type: string
+          maxLength: 200
+        isbn_10:
+          type: string
+          maxLength: 10
+        isbn_13:
+          type: string
+          maxLength: 13
+        source:
+          $ref: '#/components/schemas/SourceEnum'
+      required:
+      - authors
+      - categories
+      - id
+      - library_entry
+      - title
+    BookList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 300
+        subtitle:
+          type: string
+          maxLength: 300
+        authors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Author'
+          readOnly: true
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+          readOnly: true
+        cover_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        cover_color:
+          type: string
+          maxLength: 7
+        page_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+        language:
+          type: string
+          description: ISO 639-1 code, e.g. 'en', 'vi'
+          maxLength: 8
+        published_date:
+          type: string
+          maxLength: 10
+        library_entry:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+      required:
+      - authors
+      - categories
+      - id
+      - library_entry
+      - title
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          type: string
+          maxLength: 100
+          pattern: ^[-a-zA-Z0-9_]+$
+        book_count:
+          type: integer
+          readOnly: true
+      required:
+      - book_count
+      - id
+      - name
+      - slug
+    FinishSessionRequest:
+      type: object
+      properties:
+        pages_end:
+          type: integer
+          minimum: 0
+          nullable: true
+    GoalProgress:
+      type: object
+      properties:
+        current:
+          type: integer
+        target:
+          type: integer
+        percent:
+          type: integer
+        is_complete:
+          type: boolean
+        is_current_window:
+          type: boolean
+        days_remaining:
+          type: integer
+      required:
+      - current
+      - days_remaining
+      - is_complete
+      - is_current_window
+      - percent
+      - target
+    JournalEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+          maxLength: 20000
+        user_book_id:
+          type: integer
+          nullable: true
+        user_book:
+          allOf:
+          - $ref: '#/components/schemas/LinkedUserBook'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - content
+      - created_at
+      - id
+      - updated_at
+      - user_book
+    JournalEntryRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        user_book_id:
+          type: integer
+          nullable: true
+      required:
+      - content
+    LibrarySummary:
+      type: object
+      properties:
+        total:
+          type: integer
+        WANT_TO_READ:
+          type: integer
+        READING:
+          type: integer
+        COMPLETED:
+          type: integer
+        PAUSED:
+          type: integer
+        DROPPED:
+          type: integer
+      required:
+      - COMPLETED
+      - DROPPED
+      - PAUSED
+      - READING
+      - WANT_TO_READ
+      - total
+    LinkedBook:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 300
+        cover_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        page_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+        authors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Author'
+          readOnly: true
+      required:
+      - authors
+      - id
+      - title
+    LinkedBookRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        cover_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        page_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+      required:
+      - title
+    LinkedUserBook:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/ReadingStatusEnum'
+        book:
+          allOf:
+          - $ref: '#/components/schemas/LinkedBook'
+          readOnly: true
+      required:
+      - book
+      - id
+    LinkedUserBookRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ReadingStatusEnum'
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    MetricEnum:
+      enum:
+      - BOOKS
+      - PAGES
+      - MINUTES
+      type: string
+      description: |-
+        * `BOOKS` - Sách
+        * `PAGES` - Trang
+        * `MINUTES` - Phút
+    PaginatedAuthorList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Author'
+    PaginatedBookListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookList'
+    PaginatedJournalEntryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/JournalEntry'
+    PaginatedQuoteList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Quote'
+    PaginatedReadingSessionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReadingSession'
+    PaginatedUserBookList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserBook'
+    PatchedJournalEntryRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        user_book_id:
+          type: integer
+          nullable: true
+    PatchedQuoteRequest:
+      type: object
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        page_number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        personal_note:
+          type: string
+          maxLength: 2000
+        user_book_id:
+          type: integer
+    PatchedReadingGoalRequest:
+      type: object
+      properties:
+        metric:
+          $ref: '#/components/schemas/MetricEnum'
+        period:
+          $ref: '#/components/schemas/PeriodEnum'
+        target_value:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_archived:
+          type: boolean
+    PatchedUserBookUpdateRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ReadingStatusEnum'
+        current_page:
+          type: integer
+          minimum: 0
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+    PatchedUserRequest:
+      type: object
+      properties:
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+    PeriodEnum:
+      enum:
+      - WEEKLY
+      - MONTHLY
+      type: string
+      description: |-
+        * `WEEKLY` - Hằng tuần
+        * `MONTHLY` - Hằng tháng
+    Quote:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        content:
+          type: string
+          maxLength: 2000
+        page_number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        personal_note:
+          type: string
+          maxLength: 2000
+        user_book_id:
+          type: integer
+        user_book:
+          allOf:
+          - $ref: '#/components/schemas/LinkedUserBook'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - content
+      - created_at
+      - id
+      - updated_at
+      - user_book
+      - user_book_id
+    QuoteRequest:
+      type: object
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        page_number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        personal_note:
+          type: string
+          maxLength: 2000
+        user_book_id:
+          type: integer
+      required:
+      - content
+      - user_book_id
+    ReadingGoal:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        metric:
+          $ref: '#/components/schemas/MetricEnum'
+        period:
+          $ref: '#/components/schemas/PeriodEnum'
+        target_value:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_archived:
+          type: boolean
+        progress:
+          allOf:
+          - $ref: '#/components/schemas/GoalProgress'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - end_date
+      - id
+      - metric
+      - period
+      - progress
+      - start_date
+      - target_value
+      - updated_at
+    ReadingGoalRequest:
+      type: object
+      properties:
+        metric:
+          $ref: '#/components/schemas/MetricEnum'
+        period:
+          $ref: '#/components/schemas/PeriodEnum'
+        target_value:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_archived:
+          type: boolean
+      required:
+      - end_date
+      - metric
+      - period
+      - start_date
+      - target_value
+    ReadingSession:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_book:
+          allOf:
+          - $ref: '#/components/schemas/SessionUserBook'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/SessionStatusEnum'
+          readOnly: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+        current_segment_started_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        ended_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        accumulated_seconds:
+          type: integer
+          readOnly: true
+        duration_seconds:
+          type: integer
+          readOnly: true
+          nullable: true
+        elapsed_seconds:
+          type: integer
+          readOnly: true
+        pages_start:
+          type: integer
+          readOnly: true
+        pages_end:
+          type: integer
+          readOnly: true
+          nullable: true
+        pages_read:
+          type: integer
+          readOnly: true
+        server_time:
+          type: string
+          readOnly: true
+      required:
+      - accumulated_seconds
+      - current_segment_started_at
+      - duration_seconds
+      - elapsed_seconds
+      - ended_at
+      - id
+      - pages_end
+      - pages_read
+      - pages_start
+      - server_time
+      - started_at
+      - status
+      - user_book
+    ReadingStatusEnum:
+      enum:
+      - WANT_TO_READ
+      - READING
+      - COMPLETED
+      - PAUSED
+      - DROPPED
+      type: string
+      description: |-
+        * `WANT_TO_READ` - Muốn đọc
+        * `READING` - Đang đọc
+        * `COMPLETED` - Đã đọc xong
+        * `PAUSED` - Tạm dừng
+        * `DROPPED` - Bỏ dở
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - display_name
+      - email
+      - password
+    SessionStatusEnum:
+      enum:
+      - ACTIVE
+      - PAUSED
+      - COMPLETED
+      - CANCELLED
+      type: string
+      description: |-
+        * `ACTIVE` - Đang đọc
+        * `PAUSED` - Tạm dừng
+        * `COMPLETED` - Hoàn thành
+        * `CANCELLED` - Đã huỷ
+    SessionUserBook:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/ReadingStatusEnum'
+        current_page:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        book:
+          allOf:
+          - $ref: '#/components/schemas/BookCompact'
+          readOnly: true
+      required:
+      - book
+      - id
+    SourceEnum:
+      enum:
+      - MANUAL
+      - OPEN_LIBRARY
+      - GOOGLE_BOOKS
+      - KIM_DONG
+      - NXB_TRE
+      - NHA_NAM
+      - ALPHA_BOOKS
+      - IPM
+      - THAI_HA
+      type: string
+      description: |-
+        * `MANUAL` - Manual
+        * `OPEN_LIBRARY` - Open Library
+        * `GOOGLE_BOOKS` - Google Books
+        * `KIM_DONG` - NXB Kim Đồng
+        * `NXB_TRE` - NXB Trẻ
+        * `NHA_NAM` - Nhã Nam
+        * `ALPHA_BOOKS` - Alpha Books
+        * `IPM` - IPM
+        * `THAI_HA` - Thái Hà Books
+    StartSessionRequest:
+      type: object
+      properties:
+        user_book_id:
+          type: integer
+        pages_start:
+          type: integer
+          minimum: 0
+      required:
+      - user_book_id
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        display_name:
+          type: string
+          maxLength: 80
+        timezone:
+          type: string
+          maxLength: 64
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - date_joined
+      - display_name
+      - email
+      - id
+    UserBook:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        book:
+          allOf:
+          - $ref: '#/components/schemas/BookCompact'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ReadingStatusEnum'
+          readOnly: true
+        current_page:
+          type: integer
+          readOnly: true
+        progress_percent:
+          type: integer
+          readOnly: true
+          nullable: true
+        rating:
+          type: integer
+          readOnly: true
+          nullable: true
+        added_at:
+          type: string
+          format: date-time
+          readOnly: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        is_archived:
+          type: boolean
+          readOnly: true
+      required:
+      - added_at
+      - book
+      - completed_at
+      - current_page
+      - id
+      - is_archived
+      - progress_percent
+      - rating
+      - started_at
+      - status
+      - updated_at
+    UserBookCreateRequest:
+      type: object
+      properties:
+        book_id:
+          type: integer
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ReadingStatusEnum'
+          default: WANT_TO_READ
+      required:
+      - book_id
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

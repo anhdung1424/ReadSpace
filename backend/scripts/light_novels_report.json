@@ -1,0 +1,178 @@
+[
+  {
+    "title": "Sword Art Online",
+    "store": "IPM",
+    "found": true,
+    "volume": 2,
+    "handle": "sword-art-online-tap-2",
+    "store_title": "Sword Art Online - 2",
+    "store_author": "Reki Kawahara",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Re:Zero – Bắt đầu lại ở thế giới khác",
+    "store": "IPM",
+    "found": true,
+    "volume": 5,
+    "handle": "re-zero-bat-dau-lai-o-the-gioi-khac-5",
+    "store_title": "Re: Zero - Bắt Đầu Lại Ở Thế Giới Khác - 5",
+    "store_author": "Tappei Nagatsuki",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Overlord",
+    "store": "IPM",
+    "found": true,
+    "volume": 1,
+    "handle": "overlord-1-chua-te-bat-tu",
+    "store_title": "Overlord - 1 (Light Novel)",
+    "store_author": "Maruyama Kugane",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Chào mừng đến lớp học đề cao thực lực",
+    "store": "IPM",
+    "found": true,
+    "volume": 1,
+    "handle": "chao-mung-den-lop-hoc-de-cao-thuc-luc-1",
+    "store_title": "Chào Mừng Đến Lớp Học Đề Cao Thực Lực - 1",
+    "store_author": "KINUGASA SYOUGO",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Your Name.",
+    "store": "IPM",
+    "found": true,
+    "volume": null,
+    "handle": "your-name",
+    "store_title": "Your Name",
+    "store_author": "Shinkai Makoto",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "5 centimet trên giây",
+    "store": "IPM",
+    "found": true,
+    "volume": null,
+    "handle": "5-centimet-tren-giay",
+    "store_title": "5 Centimet Trên Giây",
+    "store_author": "Shinkai Makoto",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Đứa con của thời tiết",
+    "store": "IPM",
+    "found": true,
+    "volume": null,
+    "handle": "dua-con-cua-thoi-tiet",
+    "store_title": "Đứa Con Của Thời Tiết",
+    "store_author": "Shinkai Makoto",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Khu vườn ngôn từ",
+    "store": "IPM",
+    "found": true,
+    "volume": null,
+    "handle": "khu-vuon-ngon-tu-taiban",
+    "store_title": "Khu Vườn Ngôn Từ",
+    "store_author": "Shinkai Makoto",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Khóa chặt cửa nào Suzume",
+    "store": "IPM",
+    "found": true,
+    "volume": null,
+    "handle": "khoa-chat-cua-nao-suzume-bia-mem",
+    "store_title": "Khóa Chặt Cửa Nào Suzume (Bìa Mềm)",
+    "store_author": "Shinkai Makoto",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Sói và gia vị",
+    "store": "THAI_HA",
+    "found": true,
+    "volume": 1,
+    "handle": "soi-va-gia-vi-i",
+    "store_title": "Sói và gia vị 1",
+    "store_author": "Hasekura Isuna",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Chuyện tình thanh xuân bi hài của tôi quả nhiên là sai lầm",
+    "store": "THAI_HA",
+    "found": true,
+    "volume": 1,
+    "handle": "chuyen-tinh-thanh-xuan-bi-hai-cua-toi-qua-nhien-la-sai-lam-1",
+    "store_title": "Chuyện tình thanh xuân bi hài của tôi quả nhiên là sai lầm 1",
+    "store_author": "Wataru WATARI",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Grimgar – Ảo ảnh và tro tàn",
+    "store": "KIM_DONG",
+    "found": true,
+    "volume": 7,
+    "handle": "grimgar-ao-anh-va-tro-tan-tap-7",
+    "store_title": "Grimgar - Ảo ảnh và tro tàn - Tập 7",
+    "store_author": "nbsp; Ao Jyumonji nbsp; nbsp; nbsp; nbsp; nbsp; nbsp; nbsp; Eiri Shirai",
+    "cover": true,
+    "isbn": "9786042229616"
+  },
+  {
+    "title": "Dược sư tự sự",
+    "store": "KIM_DONG",
+    "found": true,
+    "volume": 1,
+    "handle": "tap-le-duoc-su-tu-su-light-novel",
+    "store_title": "(Tập lẻ) Dược sư tự sự (Light-novel)",
+    "store_author": "Natsu Hyuuga Touco Shino",
+    "cover": true,
+    "isbn": ""
+  },
+  {
+    "title": "Hội chứng tuổi thanh xuân",
+    "store": "KIM_DONG",
+    "found": true,
+    "volume": 2,
+    "handle": "hoi-chung-tuoi-thanh-xuan-tap-2",
+    "store_title": "Hội chứng tuổi thanh xuân - Tập 2",
+    "store_author": "Hajime Kamoshida Keji Mizoguchi",
+    "cover": true,
+    "isbn": "9786042327909"
+  },
+  {
+    "title": "Thiên sứ nhà bên",
+    "store": "KIM_DONG",
+    "found": true,
+    "volume": 1,
+    "handle": "tap-le-thien-su-nha-ben-light-novel",
+    "store_title": "(Tập lẻ) Thiên sứ nhà bên (Light Novel)",
+    "store_author": "Saekisan Hanekoto",
+    "cover": false,
+    "isbn": ""
+  },
+  {
+    "title": "Trở về chương mở đầu với cố nhân tại trường học phép thuật",
+    "store": "KIM_DONG",
+    "found": true,
+    "volume": 1,
+    "handle": "tro-ve-chuong-mo-dau-voi-co-nhan-tai-truong-hoc-phep-thuat-light-novel-tap-1",
+    "store_title": "Trở về chương mở đầu với cố nhân tại trường học phép thuật (Light Novel) - Tập 1",
+    "store_author": "Eiko Mutsuhana Yugiri Aica",
+    "cover": true,
+    "isbn": "9786042419314"
+  }
+]

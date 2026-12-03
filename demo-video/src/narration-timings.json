@@ -1,0 +1,267 @@
+{
+ "intro": {
+  "duration": 14.619,
+  "captions": [
+   {
+    "text": "Kính chào thầy cô và các bạn.",
+    "startMs": 0,
+    "endMs": 1648
+   },
+   {
+    "text": "Đây là ReadSpace, ứng dụng web giúp mỗi người có một không gian đọc sách của riêng mình.",
+    "startMs": 2501,
+    "endMs": 6954
+   },
+   {
+    "text": "Từ lúc tìm thấy một cuốn sách, đọc và ghi lại cảm nhận, cho đến khi nhìn lại cả hành trình, mọi thứ đều nằm ở một nơi.",
+    "startMs": 7806,
+    "endMs": 14619
+   }
+  ]
+ },
+ "cua": {
+  "duration": 9.531,
+  "captions": [
+   {
+    "text": "Trang giới thiệu được thiết kế như lối vào một thư viện.",
+    "startMs": 0,
+    "endMs": 2618
+   },
+   {
+    "text": "Khi cuộn xuống, cánh cửa từ từ mở ra, phía sau là những kệ sách lấy từ chính kho sách của ReadSpace.",
+    "startMs": 3470,
+    "endMs": 9531
+   }
+  ]
+ },
+ "hanh-lang": {
+  "duration": 11.364,
+  "captions": [
+   {
+    "text": "Mỗi gáy sách trên kệ là một cuốn sách có thật trong hệ thống.",
+    "startMs": 0,
+    "endMs": 3533
+   },
+   {
+    "text": "Rê chuột lên một cuốn, cuốn sách được rút ra khỏi kệ.",
+    "startMs": 4386,
+    "endMs": 7597
+   },
+   {
+    "text": "Cả không gian cũng đổi sang tông màu bìa của cuốn sách đó.",
+    "startMs": 8449,
+    "endMs": 11364
+   }
+  ]
+ },
+ "tong-quan": {
+  "duration": 12.362,
+  "captions": [
+   {
+    "text": "Sau khi đăng nhập, người dùng đến với trang Tổng quan.",
+    "startMs": 0,
+    "endMs": 2872
+   },
+   {
+    "text": "Cuốn sách đang đọc và tiến độ hiện ra ngay đầu trang, cùng một nút để đọc tiếp.",
+    "startMs": 3725,
+    "endMs": 8109
+   },
+   {
+    "text": "Bên dưới là sổ hoạt động, mục tiêu kỳ này và nhịp đọc trong tháng.",
+    "startMs": 8961,
+    "endMs": 12362
+   }
+  ]
+ },
+ "kham-pha": {
+  "duration": 18.974,
+  "captions": [
+   {
+    "text": "Trang Khám phá trưng bày kho sách như một chiếc tủ, cho phép rút thử từng cuốn.",
+    "startMs": 0,
+    "endMs": 4324
+   },
+   {
+    "text": "Màu nền thay đổi theo bìa của cuốn sách đang được chọn.",
+    "startMs": 5177,
+    "endMs": 8169
+   },
+   {
+    "text": "Sách được chia theo mười lăm thể loại, từ kinh điển, khoa học đến văn học Việt Nam.",
+    "startMs": 9021,
+    "endMs": 13585
+   },
+   {
+    "text": "Ô tìm kiếm tra theo tên sách hoặc tác giả, kể cả khi gõ tiếng Việt không dấu.",
+    "startMs": 14437,
+    "endMs": 18974
+   }
+  ]
+ },
+ "chi-tiet": {
+  "duration": 12.528,
+  "captions": [
+   {
+    "text": "Mỗi cuốn sách có một trang chi tiết riêng.",
+    "startMs": 0,
+    "endMs": 2273
+   },
+   {
+    "text": "Bìa sách được dựng ba chiều, nghiêng theo con trỏ chuột, bên cạnh là đầy đủ thông tin xuất bản.",
+    "startMs": 3125,
+    "endMs": 8505
+   },
+   {
+    "text": "Chỉ cần một cú bấm để thêm sách vào thư viện cá nhân.",
+    "startMs": 9357,
+    "endMs": 12528
+   }
+  ]
+ },
+ "thu-vien": {
+  "duration": 9.479,
+  "captions": [
+   {
+    "text": "Thư viện cá nhân xếp sách theo trạng thái: đang đọc, muốn đọc và đã đọc xong.",
+    "startMs": 0,
+    "endMs": 4454
+   },
+   {
+    "text": "Bấm vào một cuốn để mở bảng thao tác nhanh, cập nhật tiến độ hoặc đánh giá.",
+    "startMs": 5306,
+    "endMs": 9479
+   }
+  ]
+ },
+ "phong-doc": {
+  "duration": 24.896,
+  "captions": [
+   {
+    "text": "Phòng đọc là tính năng trung tâm của ReadSpace.",
+    "startMs": 0,
+    "endMs": 2918
+   },
+   {
+    "text": "Chọn một cuốn sách và bấm bắt đầu, ánh sáng dịu xuống để người đọc tập trung, đồng hồ bắt đầu chạy.",
+    "startMs": 3770,
+    "endMs": 9547
+   },
+   {
+    "text": "Phiên đọc có thể tạm dừng và tiếp tục bất cứ lúc nào.",
+    "startMs": 10399,
+    "endMs": 13601
+   },
+   {
+    "text": "Thời gian do máy chủ ghi nhận, nên dù tải lại trang, phiên đọc vẫn được giữ nguyên.",
+    "startMs": 14453,
+    "endMs": 18915
+   },
+   {
+    "text": "Khi kết thúc, chỉ cần nhập trang đang dừng, tiến độ của cuốn sách sẽ tự động cập nhật.",
+    "startMs": 19768,
+    "endMs": 24896
+   }
+  ]
+ },
+ "nhat-ky": {
+  "duration": 18.036,
+  "captions": [
+   {
+    "text": "Nhật ký là nơi lưu lại suy nghĩ và những câu trích dẫn đáng nhớ.",
+    "startMs": 0,
+    "endMs": 3124
+   },
+   {
+    "text": "Câu trích gần nhất được đặt lên đầu trang, trên nền màu lấy từ chính bìa sách.",
+    "startMs": 3977,
+    "endMs": 8239
+   },
+   {
+    "text": "Mỗi ghi chép gắn với cuốn sách đã gợi ra nó, và có thể lọc nhanh theo từng cuốn.",
+    "startMs": 9092,
+    "endMs": 13938
+   },
+   {
+    "text": "Toàn bộ nội dung là riêng tư, chỉ chủ tài khoản mới xem được.",
+    "startMs": 14790,
+    "endMs": 18036
+   }
+  ]
+ },
+ "muc-tieu": {
+  "duration": 20.974,
+  "captions": [
+   {
+    "text": "Ở trang Mục tiêu, người dùng tự đặt nhịp đọc vừa sức theo số cuốn, số trang hoặc số phút, hằng tuần hay hằng tháng.",
+    "startMs": 0,
+    "endMs": 6365
+   },
+   {
+    "text": "Mỗi vòng tròn là một mục tiêu đang theo đuổi, vòng càng đầy thì càng gần đích.",
+    "startMs": 7218,
+    "endMs": 11208
+   },
+   {
+    "text": "Vạch nhịp đều cho biết mình đang ở đâu, và còn bao nhiêu mỗi ngày là vừa kịp.",
+    "startMs": 12060,
+    "endMs": 16515
+   },
+   {
+    "text": "Ứng dụng không phạt khi đứt chuỗi, cũng không gửi những lời nhắc gây áp lực.",
+    "startMs": 17367,
+    "endMs": 20974
+   }
+  ]
+ },
+ "thong-ke": {
+  "duration": 18.321,
+  "captions": [
+   {
+    "text": "Trang Thống kê tổng hợp thói quen đọc từ chính các phiên đọc đã hoàn thành.",
+    "startMs": 0,
+    "endMs": 3935
+   },
+   {
+    "text": "Những nhận xét nhỏ giúp người dùng thấy điều có thể mình chưa để ý.",
+    "startMs": 4787,
+    "endMs": 8283
+   },
+   {
+    "text": "Lịch đọc mười hai tháng cho thấy cả một năm đọc sách trong một khung nhìn.",
+    "startMs": 9135,
+    "endMs": 12649
+   },
+   {
+    "text": "Những cuốn đã đọc xong đứng thành một kệ sách riêng, bên cạnh là phân bố theo thể loại.",
+    "startMs": 13501,
+    "endMs": 18321
+   }
+  ]
+ },
+ "ket": {
+  "duration": 20.353,
+  "captions": [
+   {
+    "text": "Cuối trang giới thiệu là tấm thẻ thư viện, mời người đọc đăng ký và bắt đầu hành trình của mình.",
+    "startMs": 0,
+    "endMs": 5014
+   },
+   {
+    "text": "Về công nghệ, ReadSpace được xây dựng bằng React và TypeScript ở phía giao diện, Django REST Framework và PostgreSQL ở phía máy chủ.",
+    "startMs": 5866,
+    "endMs": 14510
+   },
+   {
+    "text": "Một không gian nhỏ cho mỗi câu chuyện.",
+    "startMs": 15362,
+    "endMs": 17420
+   },
+   {
+    "text": "Cảm ơn thầy cô và các bạn đã theo dõi.",
+    "startMs": 18273,
+    "endMs": 20353
+   }
+  ]
+ }
+}

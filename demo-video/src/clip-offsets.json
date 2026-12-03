@@ -1,0 +1,62 @@
+{
+ "intro": {
+  "trim": 6.96,
+  "length": 27.86,
+  "action": 0
+ },
+ "cua": {
+  "trim": 6.29,
+  "length": 19.66,
+  "action": 11.59
+ },
+ "hanh-lang": {
+  "trim": 8.05,
+  "length": 23.38,
+  "action": 12.7
+ },
+ "tong-quan": {
+  "trim": 3.63,
+  "length": 19.97,
+  "action": 14.42
+ },
+ "kham-pha": {
+  "trim": 10.73,
+  "length": 33.82,
+  "action": 22.82
+ },
+ "chi-tiet": {
+  "trim": 5.2,
+  "length": 21.96,
+  "action": 12.32
+ },
+ "thu-vien": {
+  "trim": 5.36,
+  "length": 18.7,
+  "action": 11.56
+ },
+ "phong-doc": {
+  "trim": 4.32,
+  "length": 33.18,
+  "action": 25.64
+ },
+ "nhat-ky": {
+  "trim": 4.15,
+  "length": 27.56,
+  "action": 18.94
+ },
+ "muc-tieu": {
+  "trim": 3.34,
+  "length": 29.31,
+  "action": 20.33
+ },
+ "thong-ke": {
+  "trim": 6.39,
+  "length": 29.06,
+  "action": 19.75
+ },
+ "ket": {
+  "trim": 8.13,
+  "length": 37.55,
+  "action": 7.99
+ }
+}

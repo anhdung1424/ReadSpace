@@ -1,0 +1,934 @@
+@import 'tailwindcss';
+
+/*
+ * ReadSpace design tokens — "Literary Editorial" (docs/UI_REDESIGN_AUDIT.md, D-53).
+ * WCAG contrast, measured on paper #f4efe6 / surface #fffcf7:
+ *  - ink #292f27            11.98 / 13.41
+ *  - ink-muted #5f5950       6.05 / 6.6, >= 4.9 on every section tint (spec's #777267 = 4.18, rejected)
+ *  - clay #a04e37            5.04 / 5.64   white on clay 5.77
+ *  - clay-dark #7f3c29       7.10 / 7.95   (links, small accent text)
+ *  - olive #5f6349           5.44 / 6.09
+ *  - gold is decorative, or text on ink surfaces only.
+ */
+@theme {
+  --color-paper: #f4efe6;
+  --color-surface: #fffcf7;
+  --color-surface-muted: #eae2d6;
+  --color-ink: #292f27;
+  --color-ink-muted: #5f5950;
+  --color-clay: #a04e37;
+  --color-clay-dark: #7f3c29;
+  --color-olive: #5f6349;
+  --color-gold: #b28a4a;
+  --color-line: #ded6c9;
+  --color-line-strong: #958c7e;
+  --color-success: #55745a;
+  --color-warning: #a87536;
+  --color-danger: #a44e45;
+
+  /* Tactile objects: shelves and card stock */
+  --color-shelf-top: #dcc9ab;
+  --color-shelf: #bfa283;
+  --color-shelf-edge: #8f7456;
+  --color-card: #fffaf0;
+
+  --font-display: 'Literata Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /*
+   * Named type scale. Pages use these instead of arbitrary pixel sizes.
+   * display: landing/hero · title: page H1 · section: H2 · item: H3 / card titles
+   * lead: intro paragraph · body · small: secondary text · caption: smallest allowed
+   */
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: 2.625rem;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-section: 1.625rem;
+  --text-section--line-height: 1.2;
+  --text-section--letter-spacing: -0.012em;
+  --text-item: 1.1875rem;
+  --text-item--line-height: 1.35;
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.65;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+
+  /* One shadow scale for every paper object. */
+  --shadow-paper: 0 1px 2px rgb(41 47 39 / 0.06), 0 10px 24px -18px rgb(41 47 39 / 0.35);
+  --shadow-lift: 0 2px 4px rgb(41 47 39 / 0.06), 0 22px 40px -24px rgb(41 47 39 / 0.45);
+  --shadow-cover: 0 1px 1px rgb(41 47 39 / 0.18), 0 6px 12px -4px rgb(41 47 39 / 0.22), 0 18px 32px -18px rgb(41 47 39 / 0.45);
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 20px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    /* No visible page scrollbar (owner's request); wheel, touch and keyboard scrolling are unchanged. */
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    /* Subtle paper fibre, so the page reads as a material rather than a flat fill. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    font-weight: 450;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-clay) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay-dark);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Tailwind v4 no longer sets a pointer on buttons; clickable things should look clickable. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  select:not(:disabled),
+  label:has(> input[type='radio']) {
+    cursor: pointer;
+  }
+
+  /* WCAG 2.4.11: keep focused elements clear of the sticky mobile top bar. */
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  dialog::backdrop {
+    background: rgb(41 47 39 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10;
+  }
+
+  /* One content column for every workspace screen: same left edge, same max width. */
+  .workspace-page {
+    @apply w-full max-w-[1240px] px-5 sm:px-8 lg:px-14;
+  }
+  /* Shared pages (catalogue) rendered inside the public layout sit in its centred column. */
+  [data-layout='public'] .workspace-page {
+    @apply mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10;
+  }
+
+  /* Small uppercase label above titles and sections. */
+  .eyebrow {
+    @apply text-[12px] leading-5 font-semibold tracking-[0.14em] text-[var(--section-accent,var(--color-clay-dark))] uppercase;
+  }
+
+  /* The single "paper" surface: a sheet lying on the desk. */
+  .paper {
+    background-color: var(--color-surface);
+    border: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-paper);
+  }
+
+  /* A hairline section rule with a heading sitting on it. */
+  .section-rule {
+    @apply flex items-baseline justify-between gap-4 border-b border-ink/80 pb-2.5;
+  }
+
+  /* Flat book cover with a printed-object shadow (replaces 3D renders in lists). */
+  .cover-shadow {
+    box-shadow: var(--shadow-cover);
+  }
+
+  .link {
+    @apply text-clay-dark underline decoration-clay/40 underline-offset-4 transition-colors hover:decoration-clay-dark;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grain {
+    background-image: radial-gradient(rgb(41 47 39 / 0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+
+/* ------------------------------------------------------------------------
+ * Tactile library objects (direction D-29: "Kệ sách xúc giác")
+ * Restraint rules: one material per object, no faux-wood photos, motion only
+ * on direct interaction, everything static under prefers-reduced-motion.
+ * ---------------------------------------------------------------------- */
+
+@layer components {
+  /* 3D book: front cover, cloth spine, page block. */
+  .book3d {
+    --w: 160px;
+    --t: 24px;
+    --ry: 26deg;
+    --lift: 0px;
+    position: relative;
+    width: var(--w);
+    aspect-ratio: 2 / 3;
+    perspective: 1600px;
+  }
+  .book3d-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: translateY(var(--lift)) rotateY(var(--ry));
+    transition: transform 520ms var(--ease-out-soft);
+  }
+  .book3d-face {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    backface-visibility: hidden;
+  }
+  .book3d-front {
+    left: 0;
+    width: 100%;
+    transform: translateZ(calc(var(--t) / 2));
+    border-radius: 2px 5px 5px 2px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+  .book3d-front::after {
+    /* hinge crease + soft light from the left */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.28) 0,
+      rgb(255 255 255 / 0.22) 2.2%,
+      rgb(0 0 0 / 0.08) 4.5%,
+      transparent 9%,
+      transparent 82%,
+      rgb(255 255 255 / 0.08) 100%
+    );
+    pointer-events: none;
+  }
+  .book3d-back {
+    left: 0;
+    width: 100%;
+    transform: rotateY(180deg) translateZ(calc(var(--t) / 2));
+    background: var(--spine);
+    border-radius: 5px 2px 2px 5px;
+  }
+  .book3d-spine {
+    left: calc(50% - var(--t) / 2);
+    width: var(--t);
+    transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.35), rgb(255 255 255 / 0.1) 30%, rgb(0 0 0 / 0.15) 100%),
+      var(--spine);
+    color: var(--spine-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .book3d-pages {
+    left: calc(50% - var(--t) / 2);
+    width: var(--t);
+    top: 1.5%;
+    height: 97%;
+    transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent 40%, rgb(0 0 0 / 0.12)),
+      repeating-linear-gradient(90deg, #fbf6ea 0 1px, #e6dcc6 1px 2px);
+  }
+  .book3d-shadow {
+    position: absolute;
+    left: 6%;
+    right: -4%;
+    bottom: -7px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(41 47 39 / 0.38), transparent);
+    filter: blur(3px);
+    transition:
+      transform 520ms var(--ease-out-soft),
+      opacity 520ms;
+  }
+  a:hover .book3d .book3d-inner,
+  a:focus-visible .book3d .book3d-inner,
+  .book3d-interactive:hover .book3d-inner {
+    --ry: 8deg;
+    --lift: -8px;
+  }
+  a:hover .book3d .book3d-shadow {
+    transform: scaleX(0.9);
+    opacity: 0.7;
+  }
+
+  /* A standing spine on a shelf. */
+  .spine {
+    --sw: 34px;
+    --sh: 200px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: var(--sw);
+    height: var(--sh);
+    flex-shrink: 0;
+    padding: 12px 0;
+    border-radius: 3px 3px 1px 1px;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.14) 18%, transparent 45%, rgb(0 0 0 / 0.22)),
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
+      var(--spine);
+    color: var(--spine-ink);
+    box-shadow:
+      0 1px 0 rgb(0 0 0 / 0.25),
+      1px 0 0 rgb(0 0 0 / 0.12);
+    transition: transform 320ms var(--ease-out-soft);
+  }
+  .spine-band {
+    width: 100%;
+    height: 7px;
+    border-block: 1px solid color-mix(in srgb, var(--color-gold) 75%, transparent);
+    opacity: 0.85;
+  }
+  .spine-title {
+    flex: 1;
+    min-height: 0;
+    margin-block: 10px;
+    writing-mode: vertical-rl;
+    font-family: var(--font-display);
+    font-size: clamp(11px, calc(var(--sw) * 0.38), 15px);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  a:hover .spine,
+  a:focus-visible .spine {
+    transform: translateY(-14px);
+  }
+
+  /* Shelf plank the books stand on. */
+  .shelf-plank {
+    position: relative;
+    height: 15px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--color-shelf-top) 0, var(--color-shelf) 38%, var(--color-shelf-edge) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 14px 22px -12px rgb(70 48 26 / 0.55);
+  }
+  .shelf-wall {
+    background: linear-gradient(180deg, transparent 0, rgb(70 48 26 / 0.07) 100%);
+  }
+
+}
+
+/* Shared-element morph between a book card and its detail page. */
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book3d-inner,
+  .spine {
+    transition: none !important;
+  }
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+
+
+/* Reading-focus moment (docs/05 §2 allows a dark surface here): a desk under a lamp. */
+@layer components {
+  .lamp-room {
+    --glow: 1;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #1f1b17;
+    color: var(--color-paper);
+  }
+  .lamp-room::before {
+    /* warm pool of lamplight from above */
+    content: '';
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 120%;
+    z-index: -1;
+    background: radial-gradient(
+      ellipse 55% 60% at 50% 0%,
+      rgb(243 201 139 / calc(0.32 * var(--glow))),
+      rgb(178 138 74 / calc(0.12 * var(--glow))) 45%,
+      transparent 72%
+    );
+    transition: opacity 600ms var(--ease-out-soft);
+  }
+  .lamp-room::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .lamp-room[data-dim='true'] {
+    --glow: 0.35;
+  }
+  .desk-plank {
+    height: 14px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #6b5440 0, #4d3b2c 45%, #2e231a 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 18px 30px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .lamp-room:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 0;
+    padding: 4rem 2rem;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * Section chapters (D-61): each workspace tab is a chapter with its own tint,
+ * accent, pattern and numeral, so switching tabs is felt at a glance.
+ * Tints keep ink >= 9.7:1, ink-muted >= 4.9:1 and the accent >= 5:1 (measured).
+ * ---------------------------------------------------------------------- */
+[data-section] {
+  --section-tint: #e9e1d4;
+  --section-accent: var(--color-clay-dark);
+  --section-num: '';
+  --section-pattern: none;
+  --section-pattern-size: auto;
+}
+[data-section='dashboard'] {
+  --section-tint: #ead6c8;
+  --section-accent: #8a3f2c;
+  --section-num: '01';
+  --section-pattern: radial-gradient(circle at 85% 0%, rgb(160 78 55 / 0.22), transparent 55%);
+}
+[data-section='discover'] {
+  --section-tint: #dbe0cc;
+  --section-accent: #4f5a33;
+  --section-num: '02';
+  --section-pattern: radial-gradient(rgb(79 90 51 / 0.32) 1.2px, transparent 1.6px);
+  --section-pattern-size: 18px 18px;
+}
+[data-section='library'] {
+  --section-tint: #d5dde0;
+  --section-accent: #34505c;
+  --section-num: '03';
+  --section-pattern: repeating-linear-gradient(90deg, rgb(52 80 92 / 0.16) 0 14px, transparent 14px 17px, rgb(52 80 92 / 0.09) 17px 38px, transparent 38px 42px, rgb(52 80 92 / 0.2) 42px 52px, transparent 52px 58px);
+}
+[data-section='reading'] {
+  --section-tint: #e8d9bd;
+  --section-accent: #74531c;
+  --section-num: '04';
+  --section-pattern: radial-gradient(ellipse 45% 75% at 78% -10%, rgb(243 201 139 / 0.75), transparent 70%);
+}
+[data-section='journal'] {
+  --section-tint: #eadfca;
+  --section-accent: #7a4f2a;
+  --section-num: '05';
+  --section-pattern: repeating-linear-gradient(180deg, transparent 0 27px, rgb(122 79 42 / 0.2) 27px 28px);
+}
+[data-section='goals'] {
+  --section-tint: #e5d5d9;
+  --section-accent: #743c52;
+  --section-num: '06';
+  --section-pattern: repeating-radial-gradient(circle at 88% 30%, transparent 0 22px, rgb(116 60 82 / 0.16) 22px 23.5px);
+}
+[data-section='insights'] {
+  --section-tint: #d6dde7;
+  --section-accent: #38517a;
+  --section-num: '07';
+  --section-pattern: linear-gradient(rgb(56 81 122 / 0.13) 1px, transparent 1px), linear-gradient(90deg, rgb(56 81 122 / 0.13) 1px, transparent 1px);
+  --section-pattern-size: 24px 24px;
+}
+
+@layer components {
+  /* The chapter's masthead wash: tint fading into paper, a pattern, and the chapter numeral. */
+  .section-wash {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 440px;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--section-tint) 0%, color-mix(in srgb, var(--section-tint) 70%, transparent) 45%, transparent 100%);
+    animation: wash-in 520ms var(--ease-out-soft) both;
+  }
+  .section-wash::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--section-pattern);
+    background-size: var(--section-pattern-size);
+    -webkit-mask-image: linear-gradient(180deg, #000 10%, transparent 92%), linear-gradient(90deg, transparent 20%, #000 75%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, #000 10%, transparent 92%), linear-gradient(90deg, transparent 20%, #000 75%);
+    mask-composite: intersect;
+  }
+  .section-wash::after {
+    content: var(--section-num);
+    position: absolute;
+    top: 8px;
+    right: clamp(16px, 4vw, 56px);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(120px, 16vw, 240px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: color-mix(in srgb, var(--section-accent) 13%, transparent);
+  }
+  /* The chapter colour stays behind the whole page while scrolling (lighter than the masthead). */
+  .section-tint-fixed {
+    pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--section-tint) 55%, transparent), color-mix(in srgb, var(--section-tint) 38%, transparent));
+    transition: background 600ms var(--ease-out-soft);
+  }
+  @media (max-width: 639px) {
+    .section-wash {
+      height: 320px;
+    }
+  }
+}
+
+@keyframes wash-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 3D bookcase (D-64): walnut cabinet, lit bays, books that pull out on hover.
+ * ---------------------------------------------------------------------- */
+@layer components {
+  .bookcase {
+    position: relative;
+    filter: drop-shadow(0 40px 50px rgb(40 26 14 / 0.35));
+  }
+  .bookcase-crown {
+    height: 18px;
+    margin: 0 -10px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, #7a5a3e 0, #5d432d 55%, #4a3423 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+  .bookcase-frame {
+    padding: 0 14px;
+    background:
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 2px, transparent 2px 9px),
+      linear-gradient(90deg, #4f3826, #654a33 12%, #5a412c 50%, #654a33 88%, #4f3826);
+  }
+  .bookcase-plinth {
+    height: 22px;
+    margin: 0 -6px;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(180deg, #4a3423, #3a281a);
+  }
+  .bookcase-bay {
+    position: relative;
+    perspective: 760px;
+    perspective-origin: 50% 30%;
+    overflow: hidden; /* clips the row without flattening its 3D context */
+    background: linear-gradient(180deg, #2c1f15 0%, #3b2a1d 45%, #34251a 100%);
+    box-shadow:
+      inset 0 26px 32px -14px rgb(0 0 0 / 0.65),
+      inset 16px 0 24px -14px rgb(0 0 0 / 0.6),
+      inset -16px 0 24px -14px rgb(0 0 0 / 0.6);
+  }
+  .bookcase-bay::before {
+    /* a picture light above each bay */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 55% 85% at 50% -8%, rgb(255 214 150 / 0.3), transparent 72%);
+    pointer-events: none;
+  }
+  .bookcase-row {
+    position: relative;
+    display: flex;
+    height: 100%;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 0 18px;
+    transform-style: preserve-3d;
+  }
+  .bookcase-board {
+    position: relative;
+    z-index: 1;
+    height: 16px;
+    margin: 0 -14px;
+    background: linear-gradient(180deg, #a07a55 0, #7f5f42 22%, #5d442f 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      0 8px 12px -6px rgb(0 0 0 / 0.55);
+  }
+  .bookcase-item {
+    position: relative;
+    flex-shrink: 0;
+    transform-style: preserve-3d;
+    transition:
+      transform 460ms var(--ease-out-soft),
+      filter 300ms;
+  }
+  .bookcase-item::after {
+    /* contact shadow on the shelf */
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -2px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.45);
+    filter: blur(3px);
+    transition: opacity 300ms;
+  }
+  .bookcase-item:hover,
+  .bookcase-item:focus-within,
+  .bookcase-item[data-active] {
+    z-index: 2;
+    transform: translateZ(54px) translateY(-14px) rotateY(-10deg);
+  }
+  .bookcase-item:hover::after,
+  .bookcase-item:focus-within::after,
+  .bookcase-item[data-active]::after {
+    opacity: 0.35;
+  }
+  .bookcase-row:hover .bookcase-item:not(:hover) {
+    filter: brightness(0.78) saturate(0.9);
+  }
+  .bookcase-faceout {
+    display: block;
+    margin: 0 6px;
+    transform: rotateY(16deg) rotateZ(-2deg);
+    transform-origin: bottom left;
+    box-shadow:
+      -8px 10px 16px -6px rgb(0 0 0 / 0.6),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  /* spine ornament replaces the old author code */
+  .spine-ornament {
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 80%, transparent);
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookcase-item {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * Landing journey (D-65): arched doorway, swinging doors, notebook, library card.
+ * ---------------------------------------------------------------------------- */
+@layer components {
+  .doorway {
+    position: relative;
+    perspective: 1500px;
+    border-radius: 999px 999px 6px 6px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #2b1f15, #3a2a1c);
+    box-shadow:
+      0 0 0 14px #8b6c4e,
+      0 0 0 16px #6e533a,
+      0 0 0 30px #d9c6a8,
+      0 40px 70px -30px rgb(40 26 14 / 0.6);
+  }
+  .door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 34px 26px 26px;
+    background:
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 11px),
+      linear-gradient(90deg, #5b3f29, #73513a 45%, #5e422c);
+    box-shadow: inset 0 0 0 8px #4a3221, inset 0 0 0 9px rgb(255 255 255 / 0.06);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+  .door-left {
+    left: 0;
+    transform-origin: left center;
+    border-top-left-radius: 999px;
+    padding-top: 120px;
+  }
+  .door-right {
+    right: 0;
+    transform-origin: right center;
+    border-top-right-radius: 999px;
+    padding-top: 120px;
+  }
+  .door-panel {
+    flex: 1.7;
+    border-radius: 3px;
+    border: 2px solid rgb(0 0 0 / 0.22);
+    box-shadow:
+      inset 0 0 0 6px rgb(255 255 255 / 0.035),
+      inset 0 12px 22px rgb(0 0 0 / 0.28);
+  }
+  .door-panel-low {
+    flex: 1;
+  }
+  .door-knob {
+    position: absolute;
+    top: 56%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fbe7b0, #c9a14f 45%, #7c5a21);
+    box-shadow: 0 3px 6px rgb(0 0 0 / 0.5);
+  }
+
+  .notebook-spread {
+    background: linear-gradient(90deg, #fffaf0 0, #fbf4e6 48%, #efe5d2 50%, #fbf4e6 52%, #fffaf0 100%);
+    box-shadow:
+      0 2px 0 #e7dcc8,
+      0 4px 0 #ddd0b8,
+      0 30px 60px -30px rgb(41 47 39 / 0.55);
+  }
+
+  .library-card-3d {
+    perspective: 1200px;
+    border-radius: 18px;
+  }
+  .library-card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 800ms var(--ease-out-soft);
+  }
+  .library-card-3d:hover .library-card-inner,
+  .library-card-3d[data-flipped] .library-card-inner {
+    transform: rotateY(180deg);
+  }
+  .library-card-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 30px;
+    border-radius: 18px;
+    backface-visibility: hidden;
+    text-align: left;
+    box-shadow: 0 30px 50px -24px rgb(41 47 39 / 0.6);
+  }
+  .library-card-front {
+    color: var(--color-paper);
+    background:
+      radial-gradient(circle at 85% 15%, rgb(178 138 74 / 0.35), transparent 45%),
+      repeating-linear-gradient(135deg, rgb(255 255 255 / 0.03) 0 2px, transparent 2px 8px),
+      linear-gradient(135deg, #2f3a2d, #292f27 60%, #1f241d);
+  }
+  .library-card-back {
+    transform: rotateY(180deg);
+    color: var(--color-ink);
+    background: linear-gradient(160deg, #fffaf0, #f3e9d8);
+    border: 1px solid var(--color-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-card-inner {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * Float on hover (D-66): objects lift towards the reader when pointed at.
+ *  .paper / .float-card : panels and cards (lift + deeper shadow)
+ *  .float-row           : list rows (lift + a sheet of paper appears under them)
+ *  covers inside a hovered link/group get a deeper shadow (cards move them up)
+ * ---------------------------------------------------------------------- */
+@layer components {
+  .paper,
+  .float-card {
+    transition:
+      transform 360ms var(--ease-out-soft),
+      box-shadow 360ms var(--ease-out-soft);
+  }
+  .paper:hover,
+  .float-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .float-row {
+    position: relative;
+    border-radius: 10px;
+    transition:
+      transform 280ms var(--ease-out-soft),
+      background-color 280ms,
+      box-shadow 280ms var(--ease-out-soft);
+  }
+  .float-row:hover,
+  .float-row:focus-within {
+    z-index: 1;
+    transform: translateY(-2px);
+    background-color: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    box-shadow: var(--shadow-paper);
+  }
+  .cover-shadow {
+    transition: box-shadow 360ms var(--ease-out-soft);
+  }
+  a:hover .cover-shadow,
+  .group:hover .cover-shadow {
+    box-shadow:
+      0 2px 3px rgb(41 47 39 / 0.18),
+      0 14px 22px -8px rgb(41 47 39 / 0.3),
+      0 30px 44px -22px rgb(41 47 39 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper:hover,
+  .float-card:hover,
+  .float-row:hover,
+  .float-row:focus-within {
+    transform: none;
+  }
+}
+
+/* Pointer-following 3D book (D-67): tilt towards the pointer, lift, glare on the cover. */
+@layer components {
+  .book3d-tilt {
+    cursor: grab;
+  }
+  .book3d-tilt.is-tracking .book3d-inner {
+    transform: translateY(-14px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 160ms ease-out;
+  }
+  .book3d-tilt.is-tracking .book3d-shadow {
+    transform: translateX(var(--shadow-x, 0)) scaleX(0.9);
+    opacity: 0.55;
+    transition:
+      transform 160ms ease-out,
+      opacity 300ms;
+  }
+  .book3d-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 30%), rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.08) 35%, transparent 60%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  .book3d-tilt.is-tracking .book3d-glare {
+    opacity: 1;
+  }
+}

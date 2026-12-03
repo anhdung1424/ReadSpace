@@ -1,0 +1,74 @@
+{
+  "voice": "Hải Đăng",
+  "speed": 0.88,
+  "temperature": 0.5,
+  "candidates": 8,
+  "terms": ["ReadSpace", "React", "TypeScript", "Django REST Framework", "PostgreSQL"],
+  "gap": 0.75,
+  "lead": 1.0,
+  "tail": 1.8,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "",
+      "title": "ReadSpace",
+      "caption": "Kính chào thầy cô và các bạn. Đây là ReadSpace, ứng dụng web giúp mỗi người có một không gian đọc sách của riêng mình. Từ lúc tìm thấy một cuốn sách, đọc và ghi lại cảm nhận, cho đến khi nhìn lại cả hành trình, mọi thứ đều nằm ở một nơi."
+    },
+    {
+      "id": "cua",
+      "chapter": "Trang giới thiệu",
+      "caption": "Trang giới thiệu được thiết kế như lối vào một thư viện. Khi cuộn xuống, cánh cửa từ từ mở ra, phía sau là những kệ sách lấy từ chính kho sách của ReadSpace."
+    },
+    {
+      "id": "hanh-lang",
+      "chapter": "Hành lang kệ sách",
+      "caption": "Mỗi gáy sách trên kệ là một cuốn sách có thật trong hệ thống. Rê chuột lên một cuốn, cuốn sách được rút ra khỏi kệ. Cả không gian cũng đổi sang tông màu bìa của cuốn sách đó."
+    },
+    {
+      "id": "tong-quan",
+      "chapter": "01 · Tổng quan",
+      "caption": "Sau khi đăng nhập, người dùng đến với trang Tổng quan. Cuốn sách đang đọc và tiến độ hiện ra ngay đầu trang, cùng một nút để đọc tiếp. Bên dưới là sổ hoạt động, mục tiêu kỳ này và nhịp đọc trong tháng."
+    },
+    {
+      "id": "kham-pha",
+      "chapter": "02 · Khám phá",
+      "caption": "Trang Khám phá trưng bày kho sách như một chiếc tủ, cho phép rút thử từng cuốn. Màu nền thay đổi theo bìa của cuốn sách đang được chọn. Sách được chia theo mười lăm thể loại, từ kinh điển, khoa học đến văn học Việt Nam. Ô tìm kiếm tra theo tên sách hoặc tác giả, kể cả khi gõ tiếng Việt không dấu."
+    },
+    {
+      "id": "chi-tiet",
+      "chapter": "Chi tiết sách",
+      "caption": "Mỗi cuốn sách có một trang chi tiết riêng. Bìa sách được dựng ba chiều, nghiêng theo con trỏ chuột, bên cạnh là đầy đủ thông tin xuất bản. Chỉ cần một cú bấm để thêm sách vào thư viện cá nhân."
+    },
+    {
+      "id": "thu-vien",
+      "chapter": "03 · Thư viện",
+      "caption": "Thư viện cá nhân xếp sách theo trạng thái: đang đọc, muốn đọc và đã đọc xong. Bấm vào một cuốn để mở bảng thao tác nhanh, cập nhật tiến độ hoặc đánh giá."
+    },
+    {
+      "id": "phong-doc",
+      "chapter": "04 · Phòng đọc",
+      "caption": "Phòng đọc là tính năng trung tâm của ReadSpace. Chọn một cuốn sách và bấm bắt đầu, ánh sáng dịu xuống để người đọc tập trung, đồng hồ bắt đầu chạy. Phiên đọc có thể tạm dừng và tiếp tục bất cứ lúc nào. Thời gian do máy chủ ghi nhận, nên dù tải lại trang, phiên đọc vẫn được giữ nguyên. Khi kết thúc, chỉ cần nhập trang đang dừng, tiến độ của cuốn sách sẽ tự động cập nhật."
+    },
+    {
+      "id": "nhat-ky",
+      "chapter": "05 · Nhật ký",
+      "caption": "Nhật ký là nơi lưu lại suy nghĩ và những câu trích dẫn đáng nhớ. Câu trích gần nhất được đặt lên đầu trang, trên nền màu lấy từ chính bìa sách. Mỗi ghi chép gắn với cuốn sách đã gợi ra nó, và có thể lọc nhanh theo từng cuốn. Toàn bộ nội dung là riêng tư, chỉ chủ tài khoản mới xem được."
+    },
+    {
+      "id": "muc-tieu",
+      "chapter": "06 · Mục tiêu",
+      "caption": "Ở trang Mục tiêu, người dùng tự đặt nhịp đọc vừa sức theo số cuốn, số trang hoặc số phút, hằng tuần hay hằng tháng. Mỗi vòng tròn là một mục tiêu đang theo đuổi, vòng càng đầy thì càng gần đích. Vạch nhịp đều cho biết mình đang ở đâu, và còn bao nhiêu mỗi ngày là vừa kịp. Ứng dụng không phạt khi đứt chuỗi, cũng không gửi những lời nhắc gây áp lực."
+    },
+    {
+      "id": "thong-ke",
+      "chapter": "07 · Thống kê",
+      "caption": "Trang Thống kê tổng hợp thói quen đọc từ chính các phiên đọc đã hoàn thành. Những nhận xét nhỏ giúp người dùng thấy điều có thể mình chưa để ý. Lịch đọc mười hai tháng cho thấy cả một năm đọc sách trong một khung nhìn. Những cuốn đã đọc xong đứng thành một kệ sách riêng, bên cạnh là phân bố theo thể loại."
+    },
+    {
+      "id": "ket",
+      "chapter": "Thẻ thư viện",
+      "title": "Một không gian nhỏ cho mỗi câu chuyện",
+      "caption": "Cuối trang giới thiệu là tấm thẻ thư viện, mời người đọc đăng ký và bắt đầu hành trình của mình. Về công nghệ, ReadSpace được xây dựng bằng React và TypeScript ở phía giao diện, Django REST Framework và PostgreSQL ở phía máy chủ. Một không gian nhỏ cho mỗi câu chuyện. Cảm ơn thầy cô và các bạn đã theo dõi."
+    }
+  ]
+}
