@@ -270,6 +270,7 @@ export const vi = {
     continueReading: 'Tiếp tục đọc',
     openReadingRoom: 'Mở Phòng đọc',
     changeStatus: 'Đổi trạng thái',
+    status: 'Trạng thái',
     statusUpdated: 'Đã cập nhật trạng thái.',
     progressUpdated: 'Đã cập nhật tiến độ.',
     quotes: 'Trích dẫn',
@@ -409,11 +410,21 @@ export const vi = {
     actions: 'Thao tác',
     overview: 'Kỳ này',
     doneThisPeriod: 'Đã đạt',
+    onPaceThisPeriod: 'Theo kịp nhịp',
     nearest: 'Gần đạt nhất',
     allDone: 'Đã đạt tất cả',
     endsSoonest: 'Kỳ sắp kết thúc',
-    heroDone: (done: number, total: number) =>
-      done === total ? `Bạn đã đạt cả ${total} mục tiêu của kỳ này.` : `Đã đạt ${done} trên ${total} mục tiêu đang theo đuổi.`,
+    // Leads with pace, not shortfall: "0 of 3 done" mid-period reads as failure even when ahead.
+    heroDone: (done: number, onPace: number, total: number) =>
+      done === total
+        ? `Bạn đã đạt cả ${total} mục tiêu của kỳ này.`
+        : onPace === total
+          ? total === 1
+            ? 'Mục tiêu của bạn đang theo kịp nhịp.'
+            : `Cả ${total} mục tiêu đều đang theo kịp nhịp.`
+          : onPace > 0
+            ? `${onPace} trên ${total} mục tiêu đang theo kịp nhịp.`
+            : 'Kỳ này vẫn còn thời gian — mỗi phiên đọc đều được tính.',
     heroNearest: (title: string, percent: number) => `Gần nhất: ${title}, đã được ${percent}%.`,
     ringsLabel: (parts: string) => `Tiến độ các mục tiêu kỳ này: ${parts}.`,
     paceMarker: 'nhịp đều',
@@ -506,6 +517,17 @@ export const vi = {
     streakStamp: 'ngày liên tiếp',
     noRecent: 'Hoạt động của bạn sẽ hiện ở đây.',
     quickActions: 'Lối tắt',
+    firstSteps: {
+      eyebrow: 'Bắt đầu',
+      title: 'Ba bước để bắt đầu',
+      progress: (done: number) => `Đã xong ${done}/3`,
+      done: 'Đã xong',
+      steps: [
+        { title: 'Thêm một cuốn sách vào thư viện', body: 'Tìm trong Khám phá cuốn sách bạn đang đọc hoặc muốn đọc.', cta: 'Mở Khám phá' },
+        { title: 'Đọc phiên đầu tiên', body: 'Bấm giờ trong Phòng đọc; thời gian và số trang được ghi lại cho bạn.', cta: 'Vào Phòng đọc' },
+        { title: 'Đặt một mục tiêu nhỏ', body: 'Ví dụ 120 phút mỗi tuần — tiến độ tự cập nhật sau mỗi phiên.', cta: 'Đặt mục tiêu' },
+      ],
+    },
     thisMonth: 'Tháng này',
     allTime: 'Từ trước tới nay',
     events: {

@@ -47,15 +47,16 @@ const NAV: NavItem[] = [
   { to: '/app/insights', label: vi.nav.insights, icon: ChartNoAxesColumn },
 ]
 
+// Phones: the daily loop (library → reading room → journal) up front; browsing the catalogue sits under "Thêm".
 const MOBILE_PRIMARY: NavItem[] = [
   { to: '/app', label: vi.nav.dashboard, icon: LayoutDashboard, end: true },
-  { to: '/app/discover', label: vi.nav.discover, icon: Compass },
   { to: '/app/library', label: vi.nav.library, icon: Library },
+  { to: '/app/reading', label: vi.nav.reading, icon: Timer },
   { to: '/app/journal', label: vi.nav.journal, icon: NotebookPen },
 ]
 
 const MOBILE_MORE: NavItem[] = [
-  { to: '/app/reading', label: vi.nav.reading, icon: Timer },
+  { to: '/app/discover', label: vi.nav.discover, icon: Compass },
   { to: '/app/goals', label: vi.nav.goals, icon: Target },
   { to: '/app/insights', label: vi.nav.insights, icon: ChartNoAxesColumn },
   { to: '/app/settings', label: vi.nav.settings, icon: Settings },
@@ -250,7 +251,7 @@ function MobileNav() {
   const [moreOpen, setMoreOpen] = useState(false)
   const location = useLocation()
   const { signOut } = useSignOut()
-  const moreActive = MOBILE_MORE.some((i) => location.pathname.startsWith(i.to))
+  const moreActive = MOBILE_MORE.some((i) => location.pathname.startsWith(i.to)) || location.pathname.startsWith('/app/books')
 
   const itemClass = (active: boolean) =>
     cn(

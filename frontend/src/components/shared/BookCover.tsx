@@ -25,6 +25,21 @@ export function normalizeCoverUrl(url: string): string {
   return url
 }
 
+/** Open Library serves S/M/L (≈45/180/500px wide) of the same cover; swap the size letter. */
+export function coverVariant(url: string, v: 'M' | 'L'): string {
+  return url.includes('covers.openlibrary.org') ? url.replace(/-[SML]\.jpg/, `-${v}.jpg`) : url
+}
+
+/** Smallest variant that stays sharp: M for thumbnails, M on 1x / L on 2x screens for cards, L for the hero. */
+function coverSources(url: string, size: BookCoverProps['size']): { src: string; srcSet?: string } {
+  const m = normalizeCoverUrl(coverVariant(url, 'M'))
+  const l = normalizeCoverUrl(coverVariant(url, 'L'))
+  if (m === l) return { src: m } // not Open Library: one size only
+  if (size === 'xs' || size === 'sm') return { src: m }
+  if (size === 'xl') return { src: l }
+  return { src: m, srcSet: `${m} 1x, ${l} 2x` }
+}
+
 interface BookCoverProps {
   title: string
   author?: string
@@ -61,7 +76,7 @@ export function BookCover({ title, author, url, className, size = 'md', eager, d
     >
       {showImage ? (
         <img
-          src={normalizeCoverUrl(url!)}
+          {...coverSources(url!, size)}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"

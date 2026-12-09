@@ -5,6 +5,7 @@ import type { ReadingGoal } from '@/types/api'
 
 import { goalColor, MAX_RINGS } from './colors'
 import { goalTitle } from './GoalProgressItem'
+import { isOnPace } from './pace'
 
 /** Concentric progress rings (the chapter's ring motif), outermost = first goal. */
 export function GoalRings({ goals, size = 272 }: { goals: ReadingGoal[]; size?: number }) {
@@ -13,6 +14,9 @@ export function GoalRings({ goals, size = 272 }: { goals: ReadingGoal[]; size?: 
   const gap = shown.length > 3 ? 6 : 8
   const c = size / 2
   const done = goals.filter((g) => g.progress.is_complete).length
+  // Mid-period "0/3 achieved" reads as failure; count goals on pace until they are all done.
+  const allDone = done === goals.length
+  const shownCount = allDone ? done : goals.filter(isOnPace).length
   const label = vi.goals.ringsLabel(shown.map((g) => `${goalTitle(g)} ${g.progress.percent}%`).join('; '))
 
   return (
@@ -44,10 +48,12 @@ export function GoalRings({ goals, size = 272 }: { goals: ReadingGoal[]; size?: 
       </svg>
       <div aria-hidden className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <span className="tabular font-display text-[2.5rem] leading-none tracking-[-0.03em]">
-          {done}
+          {shownCount}
           <span className="text-[1.25rem] text-ink-muted">/{goals.length}</span>
         </span>
-        <span className="mt-1.5 text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">{vi.goals.doneThisPeriod}</span>
+        <span className="mt-1.5 text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">
+          {allDone ? vi.goals.doneThisPeriod : vi.goals.onPaceThisPeriod}
+        </span>
       </div>
     </div>
   )

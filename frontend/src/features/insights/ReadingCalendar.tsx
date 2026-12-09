@@ -68,14 +68,18 @@ export function ReadingCalendar({ data }: { data: Calendar }) {
           <span className="block font-display text-section">{vi.insights.calendarTitle}</span>
           <span className="mt-1 block text-small text-ink-muted">{summary}</span>
         </span>
-        <span className="flex items-center gap-1.5 text-[12px] text-ink-muted" aria-hidden>
-          {vi.insights.less}
-          {FILL.map((f) => (
-            <span key={f} className="size-3 rounded-[3px]" style={{ background: f }} />
-          ))}
-          {vi.insights.more}
-        </span>
+        {activeDays > 0 && (
+          <span className="flex items-center gap-1.5 text-[12px] text-ink-muted" aria-hidden>
+            {vi.insights.less}
+            {FILL.map((f) => (
+              <span key={f} className="size-3 rounded-[3px]" style={{ background: f }} />
+            ))}
+            {vi.insights.more}
+          </span>
+        )}
       </figcaption>
+      {/* An empty year is just a wall of blank squares: the summary line says it all. */}
+      {activeDays > 0 && (
       <div ref={scrollRef} className="no-scrollbar mt-6 overflow-x-auto pb-1">
         {/* Cells stretch with the column (square, 10–18px), so the year fills the available width. */}
         <div
@@ -98,6 +102,7 @@ export function ReadingCalendar({ data }: { data: Calendar }) {
           ))}
         </div>
       </div>
+      )}
     </figure>
   )
 }

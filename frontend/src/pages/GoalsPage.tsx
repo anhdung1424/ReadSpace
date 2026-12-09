@@ -12,9 +12,10 @@ import { periodWindow, todayIn, useCreateGoal, useDeleteGoal, useGoals, useUpdat
 import { GoalProgressItem, goalTitle } from '@/features/goals/GoalProgressItem'
 import { goalColor, MAX_RINGS } from '@/features/goals/colors'
 import { GoalRings } from '@/features/goals/GoalRings'
+import { isOnPace } from '@/features/goals/pace'
 import { vi } from '@/i18n/vi'
 import { formatCalendarDate } from '@/lib/format'
-import { useDocumentTitle } from '@/lib/hooks'
+import { useDocumentTitle, useMediaQuery } from '@/lib/hooks'
 import { ApiError } from '@/services/api-client'
 import { toast } from '@/stores/toast-store'
 import type { GoalMetric, GoalPeriod, ReadingGoal } from '@/types/api'
@@ -246,23 +247,25 @@ function GoalGroup({ title, goals, colored }: { title: string; goals: ReadingGoa
 
 /** The current period at a glance: one ring per active goal, a sentence, and a legend that names each ring. */
 function GoalsHero({ active }: { active: ReadingGoal[] }) {
+  const compact = useMediaQuery('(max-width: 639px)')
   if (active.length === 0) return null
   const done = active.filter((g) => g.progress.is_complete).length
+  const onPace = active.filter(isOnPace).length
   const nearest = active
     .filter((g) => !g.progress.is_complete)
     .reduce<ReadingGoal | null>((b, g) => (!b || g.progress.percent > b.progress.percent ? g : b), null)
   return (
     <section
       aria-labelledby="goals-overview"
-      className="mb-16 grid items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)] lg:mb-20 lg:gap-16"
+      className="mb-16 grid grid-cols-1 items-center justify-items-center gap-8 sm:gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:justify-items-stretch lg:mb-20 lg:gap-16"
     >
-      <GoalRings goals={active} size={300} />
-      <div className="min-w-0">
+      <GoalRings goals={active} size={compact ? 200 : 300} />
+      <div className="w-full min-w-0">
         <h2 id="goals-overview" className="eyebrow">
           {vi.goals.overview}
         </h2>
         <p className="mt-3 max-w-[28ch] font-display text-[1.875rem] leading-[1.2] tracking-[-0.015em]">
-          {vi.goals.heroDone(done, active.length)}
+          {vi.goals.heroDone(done, onPace, active.length)}
         </p>
         {nearest && (
           <p className="mt-2 text-lead text-ink-muted">{vi.goals.heroNearest(goalTitle(nearest), nearest.progress.percent)}</p>

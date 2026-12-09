@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Library, NotebookPen, Target, Timer } from 'lucide-react'
+import { ArrowRight, Check, Compass, Library, NotebookPen, Target, Timer } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
@@ -13,7 +13,7 @@ import { useActiveSession, useElapsedSeconds } from '@/features/reading/api'
 import { SessionTimer } from '@/features/reading/SessionTimer'
 import { vi } from '@/i18n/vi'
 import { bookColor, tintOverPaper } from '@/lib/color'
-import { authorNames, formatDate, formatDuration, formatMinutes, formatNumber } from '@/lib/format'
+import { authorNames, cn, formatDate, formatDuration, formatMinutes, formatNumber } from '@/lib/format'
 import { useDocumentTitle } from '@/lib/hooks'
 import { useCoverBackdrop } from '@/stores/backdrop-store'
 import type { ActivityEvent, DashboardSummary, UserBook } from '@/types/api'
@@ -271,6 +271,56 @@ function MonthColumn({ data, hasHistory }: { data: DashboardSummary; hasHistory:
   )
 }
 
+/** First-run checklist: shown until the first completed session; each step ticks itself from real data. */
+function FirstSteps({ data }: { data: DashboardSummary }) {
+  const done = [
+    Object.values(data.library_counts).some((n) => n > 0),
+    data.totals.sessions > 0,
+    data.goals.length > 0,
+  ]
+  const links = ['/app/discover', '/app/reading', '/app/goals']
+  const next = done.indexOf(false)
+  const t = vi.dashboard.firstSteps
+  return (
+    <section aria-labelledby="first-steps">
+      <p className="eyebrow">{t.eyebrow}</p>
+      <div className="mt-2 flex items-baseline justify-between gap-4">
+        <h2 id="first-steps" className="text-section">
+          {t.title}
+        </h2>
+        <span className="tabular text-small text-ink-muted">{t.progress(done.filter(Boolean).length)}</span>
+      </div>
+      <ol className="mt-6 divide-y divide-line/80 border-y border-line/80">
+        {t.steps.map((step, i) => (
+          <li key={step.title} className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-6">
+            <span
+              aria-hidden
+              className={cn(
+                'inline-flex size-9 shrink-0 items-center justify-center rounded-full font-display text-lg',
+                done[i] ? 'bg-success/15 text-success' : i === next ? 'bg-clay text-paper' : 'border border-line-strong/50 text-ink-muted',
+              )}
+            >
+              {done[i] ? <Check className="size-4" /> : i + 1}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className={cn('block font-display text-[1.1875rem]', done[i] && 'text-ink-muted line-through decoration-1')}>
+                {step.title}
+                {done[i] && <span className="sr-only"> — {t.done}</span>}
+              </span>
+              {!done[i] && <span className="mt-1 block text-[15px] text-ink-muted">{step.body}</span>}
+            </span>
+            {!done[i] && (
+              <ButtonLink to={links[i]} variant={i === next ? 'primary' : 'secondary'} size="sm" className="self-start sm:self-auto">
+                {step.cta}
+              </ButtonLink>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
 function Shortcuts() {
   return (
     <section aria-labelledby="quick-heading">
@@ -308,6 +358,8 @@ function DashboardContent({ data }: { data: DashboardSummary }) {
         <LampHero />
       ) : current ? (
         <ContinueReading entry={current} others={data.currently_reading.slice(1)} />
+      ) : !hasHistory ? (
+        <FirstSteps data={data} />
       ) : hasLibrary ? (
         <EmptyState
           icon={<Library className="size-7" aria-hidden />}

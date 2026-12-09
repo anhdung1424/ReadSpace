@@ -5,7 +5,7 @@ import { bookColor, tintOverPaper } from '@/lib/color'
 import { cn } from '@/lib/format'
 import type { BackdropBook } from '@/stores/backdrop-store'
 
-import { normalizeCoverUrl } from './BookCover'
+import { coverVariant, normalizeCoverUrl } from './BookCover'
 
 /**
  * Atmospheric background made from a book's own cover: the image enlarged and
@@ -65,7 +65,7 @@ function BackdropLayer({ book, strength, tint }: { book: BackdropBook; strength:
       {tint && <div className="absolute inset-0" style={{ backgroundColor: tintOverPaper(color, 0.5) }} />}
       {book.cover_url && !failed && (
         <img
-          src={normalizeCoverUrl(book.cover_url)}
+          src={normalizeCoverUrl(coverVariant(book.cover_url, 'M'))} // heavily blurred: M is plenty
           alt=""
           decoding="async"
           onError={() => setFailed(true)}

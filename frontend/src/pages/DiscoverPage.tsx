@@ -48,7 +48,8 @@ function Showcase({ shelves, base, onOpenCategory }: { shelves: CategoryShelf[];
   const rows = [books.slice(0, 17), books.slice(17, 34)]
   const category = active.categories[0]
   return (
-    <section aria-labelledby="showcase-heading" className="grid grid-cols-1 items-center gap-12 xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] xl:gap-14">
+    // Hidden on phones: the case is driven by hover/Tab and would push the first shelf ~900px down.
+    <section aria-labelledby="showcase-heading" className="grid grid-cols-1 items-center max-sm:hidden gap-12 xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] xl:gap-14">
       <div className="min-w-0">
         <p className="eyebrow">{vi.discover.showcaseEyebrow}</p>
         <AnimatePresence mode="wait" initial={false}>
@@ -281,8 +282,9 @@ export default function DiscoverPage() {
       />
 
       <div className="flex flex-col gap-3">
-        <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-[1fr_auto_auto]">
           <SearchInput
+            containerClassName="col-span-2 md:col-span-1"
             label={vi.discover.searchLabel}
             placeholder={vi.discover.searchPlaceholder}
             value={query}

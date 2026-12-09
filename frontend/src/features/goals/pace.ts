@@ -26,6 +26,14 @@ export function expectedShare(goal: ReadingGoal): number | null {
   return elapsed / total
 }
 
+/** Done, or at least where an even pace would be today (the first day counts as on pace). */
+export function isOnPace(goal: ReadingGoal): boolean {
+  const { progress } = goal
+  if (progress.is_complete) return true
+  const share = expectedShare(goal)
+  return share !== null && progress.target > 0 && progress.current / progress.target >= share
+}
+
 /** One calm sentence about where the goal stands. Never scolds. */
 export function paceSentence(goal: ReadingGoal): string {
   const { progress, metric } = goal
