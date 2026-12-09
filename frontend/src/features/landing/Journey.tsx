@@ -151,7 +151,7 @@ export function DoorScene({ rows, base }: { rows: BookSummary[][]; base: string 
  * ------------------------------------------------------------------------- */
 export function AisleStop({ rows, base, active, onActive }: { rows: BookSummary[][]; base: string; active?: BookSummary; onActive: (b: BookSummary) => void }) {
   return (
-    <section id="hanh-lang" className="page-container grid min-h-dvh items-center gap-14 py-28 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16" aria-label={vi.landing.journey.stops[1]}>
+    <section id="hanh-lang" className="page-container grid min-h-dvh grid-cols-1 items-center gap-14 py-28 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16" aria-label={vi.landing.journey.stops[1]}>
       <div>
         <StopHeading index={2} title={vi.landing.journey.aisleTitle} lead={vi.landing.journey.aisleLead} />
         {active && (
@@ -179,7 +179,7 @@ export function BookStop({ book, base, authed }: { book?: BookSummary; base: str
   const turn = useTransform(scrollYProgress, [0, 1], reduce ? [18, 18] : [48, -26])
   const lift = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [0, 0, 0] : [40, 0, -30])
   return (
-    <section id="rut-sach" ref={ref} className="page-container grid min-h-dvh items-center gap-16 py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-label={vi.landing.journey.stops[2]}>
+    <section id="rut-sach" ref={ref} className="page-container grid min-h-dvh grid-cols-1 items-center gap-16 py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-label={vi.landing.journey.stops[2]}>
       <motion.div className="flex justify-center [perspective:1600px]" style={{ y: lift }}>
         {book && (
           <motion.div style={{ rotateY: turn }} className="[transform-style:preserve-3d]">
@@ -224,7 +224,7 @@ export function ReadingStop({ book, running }: { book?: BookSummary; running: bo
     return () => window.clearInterval(t)
   }, [running])
   return (
-    <section id="phong-doc" className="page-container grid min-h-dvh items-center gap-16 py-28 text-paper lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" aria-label={vi.landing.journey.stops[3]}>
+    <section id="phong-doc" className="page-container grid min-h-dvh grid-cols-1 items-center gap-16 py-28 text-paper lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" aria-label={vi.landing.journey.stops[3]}>
       <StopHeading index={4} dark title={vi.landing.previewTitle} lead={vi.landing.previewBody} />
       <motion.figure initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '-120px' }} transition={{ duration: 0.8, ease }}>
         <div className="lamp-room rounded-[var(--radius-panel)] border border-white/10 px-10 py-12" aria-hidden>
@@ -267,7 +267,7 @@ function CalendarSketch() {
  * ------------------------------------------------------------------------- */
 export function NotebookStop() {
   return (
-    <section id="so-tay" data-section="journal" className="page-container grid min-h-dvh items-center gap-16 py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" aria-label={vi.landing.journey.stops[4]}>
+    <section id="so-tay" data-section="journal" className="page-container grid min-h-dvh grid-cols-1 items-center gap-16 py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" aria-label={vi.landing.journey.stops[4]}>
       <StopHeading index={5} title={vi.landing.journey.notebookTitle} lead={vi.landing.journey.notebookLead} />
       <motion.figure
         initial={{ opacity: 0, rotateX: 18, y: 30 }}
@@ -302,7 +302,7 @@ export function NotebookStop() {
 export function CardStop({ authed }: { authed: boolean }) {
   const [flipped, setFlipped] = useState(false)
   return (
-    <section id="the-thu-vien" data-section="dashboard" className="page-container grid min-h-[90dvh] items-center gap-16 py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-label={vi.landing.journey.stops[5]}>
+    <section id="the-thu-vien" data-section="dashboard" className="page-container grid min-h-[90dvh] grid-cols-1 items-center gap-16 py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-label={vi.landing.journey.stops[5]}>
       <StopHeading index={6} title={vi.landing.closingTitle} lead={vi.landing.journey.cardLead}>
         <div className="mt-9 flex flex-wrap gap-3">
           <ButtonLink to={authed ? '/app' : '/register'} size="lg">

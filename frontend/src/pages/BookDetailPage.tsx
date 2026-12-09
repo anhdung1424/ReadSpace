@@ -234,7 +234,7 @@ export default function BookDetailPage() {
         </div>
       </header>
 
-      <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-20">
+      <div className="mt-16 grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-20">
         <section aria-labelledby="about" className="min-w-0">
           <div className="section-rule mb-7">
             <h2 id="about" className="text-section">

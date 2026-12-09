@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 
 import { vi } from '@/i18n/vi'
 import { formatCalendarDate, formatMinutes } from '@/lib/format'
@@ -45,12 +45,19 @@ export function ReadingCalendar({ data }: { data: Calendar }) {
         week.push({ date: key, minutes: byDate.get(key)?.minutes ?? 0, inRange: key >= data.start && key <= data.end })
         cursor.setUTCDate(cursor.getUTCDate() + 1)
       }
-      if (week[0].date.slice(8) <= '07') months.push({ index: weeks.length, label: formatCalendarDate(week[0].date, { month: 'short' }) })
+      if (week[0].date.slice(8) <= '07') months.push({ index: weeks.length, label: formatCalendarDate(week[0].date, { day: undefined, month: 'short' }) })
       weeks.push(week)
     }
     const best = data.days.reduce<{ date: string; minutes: number } | null>((b, d) => (!b || d.minutes > b.minutes ? d : b), null)
     return { weeks, months, activeDays: data.days.length, best, totalMinutes: data.days.reduce((s, d) => s + d.minutes, 0) }
   }, [data])
+
+  // Narrow screens scroll the year sideways: start at the latest weeks, not the oldest.
+  const scrollRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = scrollRef.current
+    if (el) el.scrollLeft = el.scrollWidth
+  }, [weeks])
 
   const summary = vi.insights.calendarSummary(activeDays, formatMinutes(totalMinutes), best ? formatCalendarDate(best.date, { day: 'numeric', month: 'numeric', year: 'numeric' }) : null)
 
@@ -69,12 +76,12 @@ export function ReadingCalendar({ data }: { data: Calendar }) {
           {vi.insights.more}
         </span>
       </figcaption>
-      <div className="no-scrollbar mt-6 overflow-x-auto pb-1">
+      <div ref={scrollRef} className="no-scrollbar mt-6 overflow-x-auto pb-1">
         {/* Cells stretch with the column (square, 10–18px), so the year fills the available width. */}
         <div
           role="img"
           aria-label={summary}
-          className="grid w-full min-w-[660px] gap-[3px]"
+          className="grid w-full min-w-[660px] gap-[3px] pr-7" /* room for the last month label, which overflows its column */
           style={{ gridTemplateColumns: `26px repeat(${weeks.length}, minmax(10px, 18px))`, justifyContent: 'space-between' }}
         >
           <span />

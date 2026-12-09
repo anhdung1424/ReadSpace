@@ -325,7 +325,7 @@ function DashboardContent({ data }: { data: DashboardSummary }) {
       )}
 
       {/* DOM order = small-screen order (notebook → goals/month → log); xl places the aside in its own column. */}
-      <div className="grid gap-16 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:grid-rows-[auto_1fr] xl:gap-x-20">
+      <div className="grid grid-cols-1 gap-16 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:grid-rows-[auto_1fr] xl:gap-x-20">
         {(data.latest_quote || data.latest_entry) && (
           <div className="min-w-0 xl:col-start-1">
             <FromNotebook data={data} timeZone={tz} />

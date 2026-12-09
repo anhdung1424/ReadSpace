@@ -67,7 +67,7 @@ function EntriesTab({ userBookId, onPickBook, onSeeQuotes }: { userBookId?: numb
   return (
     <>
       {featured && <FeaturedQuote quote={featured} />}
-      <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex min-w-0 flex-col gap-14">
           {groupByMonth(entries, tz).map((g) => (
             <section key={g.label} aria-label={g.label}>
@@ -118,7 +118,7 @@ function QuotesTab({ userBookId }: { userBookId?: number }) {
           action={<Button onClick={() => setOpen(true)}>{vi.journal.newQuote}</Button>}
         />
       ) : (
-        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-2">
           {quotes.map((quote) => (
             <QuoteBlock key={quote.id} quote={quote} />
           ))}

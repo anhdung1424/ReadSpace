@@ -93,7 +93,7 @@ function StartPanel({ preselect }: { preselect: number | null }) {
   const tint = selected ? tintOverPaper(bookColor(selected.book.cover_color, selected.book.title), 0.26) : undefined
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
       {selected && (
         <form onSubmit={onStart} noValidate className="paper flex flex-col overflow-hidden lg:col-start-2 lg:row-start-1 lg:self-start">
           <div className="flex justify-center px-8 pt-10 pb-8" style={{ backgroundColor: tint }}>

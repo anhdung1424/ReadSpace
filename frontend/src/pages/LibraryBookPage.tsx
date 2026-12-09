@@ -231,7 +231,7 @@ export default function LibraryBookPage() {
         ) : (
           <>
             <Overview entry={entry} />
-            <div className="mt-20 grid gap-16 lg:grid-cols-2">
+            <div className="mt-20 grid grid-cols-1 gap-16 lg:grid-cols-2">
               <Quotes entry={entry} />
               <div className="flex flex-col gap-16">
                 <Entries entry={entry} />

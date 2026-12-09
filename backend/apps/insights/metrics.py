@@ -146,12 +146,17 @@ def _bucket(hour: int) -> str:
     return "night"
 
 
-def highlights(user) -> list[dict]:
+def highlights(user, lower: datetime | None = None, upper: datetime | None = None) -> list[dict]:
+    """Time of day and top category cover [lower, upper) (all time when None); week-over-week is
+    always the last 7 days vs the 7 before, as its sentence says."""
     tz = user_tz(user)
     out: list[dict] = []
-    sessions = list(
-        completed_sessions(user).filter(duration_seconds__gt=0).values("started_at", "duration_seconds")
-    )
+    scoped = completed_sessions(user).filter(duration_seconds__gt=0)
+    if lower is not None:
+        scoped = scoped.filter(ended_at__gte=lower)
+    if upper is not None:
+        scoped = scoped.filter(ended_at__lt=upper)
+    sessions = list(scoped.values("started_at", "duration_seconds"))
     if len(sessions) >= 3:
         weight: dict[str, int] = {}
         for s in sessions:
@@ -183,18 +188,12 @@ def highlights(user) -> list[dict]:
         )
 
     by_cat = (
-        completed_sessions(user)
-        .filter(duration_seconds__gt=0, user_book__book__categories__isnull=False)
+        scoped.filter(user_book__book__categories__isnull=False)
         .values("user_book__book__categories__name")
         .annotate(seconds=Sum("duration_seconds"), n=Count("id", distinct=True))
         .order_by("-seconds")
     )
-    total_sessions = (
-        completed_sessions(user)
-        .filter(duration_seconds__gt=0, user_book__book__categories__isnull=False)
-        .distinct()
-        .count()
-    )
+    total_sessions = scoped.filter(user_book__book__categories__isnull=False).distinct().count()
     if total_sessions >= 2 and by_cat:
         top = by_cat[0]
         out.append(

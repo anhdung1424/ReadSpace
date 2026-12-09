@@ -22,7 +22,7 @@ export function StatsHero({ data, period }: { data: InsightsOverview; period: In
   const range = data.start && data.end ? ` · ${formatCalendarDate(data.start)} – ${formatCalendarDate(data.end, { year: 'numeric' })}` : ''
   const avg = totals.active_days > 0 ? Math.round(totals.reading_minutes / totals.active_days) : 0
   return (
-    <section aria-labelledby="stats-hero" className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+    <section aria-labelledby="stats-hero" className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
       <div>
         <h2 id="stats-hero" className="eyebrow">
           {vi.insights.periods[period]}

@@ -40,6 +40,7 @@ export const vi = {
     more: 'Thêm',
     login: 'Đăng nhập',
     register: 'Tạo tài khoản',
+    registerShort: 'Đăng ký',
     logout: 'Đăng xuất',
     openWorkspace: 'Vào không gian đọc',
     skipToContent: 'Bỏ qua đến nội dung chính',

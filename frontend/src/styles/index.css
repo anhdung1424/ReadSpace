@@ -154,7 +154,7 @@
   }
   /* Shared pages (catalogue) rendered inside the public layout sit in its centred column. */
   [data-layout='public'] .workspace-page {
-    @apply mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10;
+    @apply mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10; /* px-5 matches the shelf rows' -mx-5 bleed */
   }
 
   /* Small uppercase label above titles and sections. */

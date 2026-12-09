@@ -289,14 +289,17 @@ export function FilterChips<T extends string>({
 
   return (
     <div className={cn('relative border-b border-line', className)}>
-      {/* invisible measuring row: natural width of every tab + the menu button */}
-      <div ref={measureRef} aria-hidden className="pointer-events-none invisible absolute top-0 left-0 flex gap-6 sm:gap-7">
-        {options.map((opt) => (
-          <span key={opt.value} className={cn(TAB, TAB_OFF)}>
-            <ChipLabel opt={opt} active={false} />
-          </span>
-        ))}
-        <span className={cn(TAB, TAB_OFF, 'pr-5')}>{vi.nav.more} ▾</span>
+      {/* invisible measuring row: natural width of every tab + the menu button.
+          Clipped wrapper so its full width never widens the page (horizontal scroll). */}
+      <div aria-hidden className="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden">
+        <div ref={measureRef} className="absolute top-0 left-0 flex w-max gap-6 sm:gap-7">
+          {options.map((opt) => (
+            <span key={opt.value} className={cn(TAB, TAB_OFF)}>
+              <ChipLabel opt={opt} active={false} />
+            </span>
+          ))}
+          <span className={cn(TAB, TAB_OFF, 'pr-5')}>{vi.nav.more} ▾</span>
+        </div>
       </div>
 
       <div ref={barRef} className="-mb-px flex min-w-0 items-stretch gap-6 sm:gap-7">
@@ -383,7 +386,7 @@ export function SegmentedControl<T extends string>({
             aria-checked={active}
             onClick={() => onChange(opt.value)}
             className={cn(
-              'h-8 rounded-full px-3.5 text-sm transition-colors',
+              'h-8 rounded-full px-2.5 text-sm whitespace-nowrap transition-colors sm:px-3.5',
               active ? 'bg-ink font-medium text-paper' : 'text-ink-muted hover:text-ink',
             )}
           >

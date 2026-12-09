@@ -16,7 +16,7 @@ export const insightKeys = {
   activity: (p: Exclude<InsightPeriod, "all">) =>
     ["insights", "activity", p] as const,
   calendar: ["insights", "calendar"] as const,
-  highlights: ["insights", "highlights"] as const,
+  highlights: (p: InsightPeriod) => ["insights", "highlights", p] as const,
 };
 
 export function useDashboard() {
@@ -53,14 +53,15 @@ export function useReadingCalendar() {
   });
 }
 
-export function useHighlights() {
+export function useHighlights(period: InsightPeriod) {
   return useQuery({
-    queryKey: insightKeys.highlights,
+    queryKey: insightKeys.highlights(period),
     queryFn: ({ signal }) =>
       api.get<{ highlights: Highlight[] }>(
         "/insights/highlights/",
-        undefined,
+        { period },
         signal,
       ),
+    placeholderData: keepPreviousData,
   });
 }

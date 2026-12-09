@@ -48,7 +48,7 @@ function Showcase({ shelves, base, onOpenCategory }: { shelves: CategoryShelf[];
   const rows = [books.slice(0, 17), books.slice(17, 34)]
   const category = active.categories[0]
   return (
-    <section aria-labelledby="showcase-heading" className="grid items-center gap-12 xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] xl:gap-14">
+    <section aria-labelledby="showcase-heading" className="grid grid-cols-1 items-center gap-12 xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] xl:gap-14">
       <div className="min-w-0">
         <p className="eyebrow">{vi.discover.showcaseEyebrow}</p>
         <AnimatePresence mode="wait" initial={false}>
@@ -162,7 +162,7 @@ function SpotlightCollection({ shelf, base }: { shelf: CategoryShelf; base: stri
   const [lead, ...rest] = shelf.books
   if (!lead) return null
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,240px)_minmax(0,1fr)] lg:gap-14">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,240px)_minmax(0,1fr)] lg:gap-14">
       <Link to={`${base}/${lead.id}`} className="group flex gap-6 lg:flex-col">
         <Cover book={lead} size="lg" className="w-[132px] shrink-0 transition-transform duration-300 group-hover:-translate-y-1.5 lg:w-[200px]" />
         <span className="min-w-0 self-end lg:self-start">
