@@ -14,12 +14,16 @@ if not exist ".env" (
 rem 1. Docker Desktop
 docker info >nul 2>&1
 if not errorlevel 1 goto :docker_ok
-if not exist "%ProgramFiles%\Docker\Docker\Docker Desktop.exe" (
+rem Docker Desktop cài cho mọi người dùng (Program Files) hoặc chỉ cho người dùng hiện tại (LocalAppData).
+set "dd_dir=%ProgramFiles%\Docker\Docker"
+if not exist "%dd_dir%\Docker Desktop.exe" set "dd_dir=%LOCALAPPDATA%\Programs\DockerDesktop"
+if not exist "%dd_dir%\Docker Desktop.exe" (
   echo [!] Không tìm thấy Docker Desktop. Hãy mở nó thủ công rồi chạy lại.
   goto :fail
 )
+set "PATH=%PATH%;%dd_dir%\resources\bin"
 echo [..] Đang mở Docker Desktop...
-start "" "%ProgramFiles%\Docker\Docker\Docker Desktop.exe"
+start "" "%dd_dir%\Docker Desktop.exe"
 set /a tries=0
 :wait_docker
 timeout /t 3 /nobreak >nul
