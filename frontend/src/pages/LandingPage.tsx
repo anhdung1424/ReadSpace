@@ -53,7 +53,8 @@ export default function LandingPage() {
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
         <motion.div className="absolute inset-0" animate={{ backgroundColor: ROOM[active] }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
         <motion.div className="absolute inset-0" animate={{ opacity: coverRoom ? 1 : 0 }} transition={{ duration: 0.9 }}>
-          <CoverBackdrop book={picked} fade="none" scrim={0.32} strength={0.8} />
+          {/* light hand: a dark cover (e.g. ink-wash) blurred at full strength turns the aisle into a murky grey band */}
+          <CoverBackdrop book={picked} fade="none" scrim={0.55} strength={0.35} />
         </motion.div>
       </div>
 

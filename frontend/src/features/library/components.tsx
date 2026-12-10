@@ -12,11 +12,12 @@ import { useArchiveUserBook, useUpdateUserBook } from './api'
 
 export const STATUSES: ReadingStatus[] = ['WANT_TO_READ', 'READING', 'COMPLETED', 'PAUSED', 'DROPPED']
 
-export function StatusSelect({ entry, hideLabel, className }: { entry: UserBook; hideLabel?: boolean; className?: string }) {
+/** In lists the label names the book; on the book's own page pass a short `label`. */
+export function StatusSelect({ entry, label, hideLabel, className }: { entry: UserBook; label?: string; hideLabel?: boolean; className?: string }) {
   const update = useUpdateUserBook(entry.id)
   return (
     <SelectField
-      label={`${vi.library.changeStatus}: ${entry.book.title}`}
+      label={label ?? `${vi.library.changeStatus}: ${entry.book.title}`}
       hideLabel={hideLabel}
       value={entry.status}
       disabled={update.isPending}

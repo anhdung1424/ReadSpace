@@ -97,7 +97,7 @@ export function GoalProgressItem({
         {tickAt !== null && share !== null && (
           <>
             <span aria-hidden className="absolute -top-1.5 h-[22px] w-0.5 -translate-x-1/2 rounded-full bg-ink/70" style={{ left: `${tickAt}%` }} />
-            <span aria-hidden className="absolute top-5 -translate-x-1/2 text-[11px] tracking-wide text-ink-muted" style={{ left: `${tickAt}%` }}>
+            <span aria-hidden className="absolute top-5 -translate-x-1/2 text-[12px] tracking-wide text-ink-muted" style={{ left: `${tickAt}%` }}>
               {vi.goals.paceMarker}
             </span>
             <span className="sr-only">{vi.goals.paceMarkerSr(formatNumber(Math.round(share * progress.target)), unit)}</span>

@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Library, NotebookPen, Target, Timer } from 'lucide-react'
+import { ArrowRight, Check, Compass, Library, NotebookPen, Target, Timer } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
@@ -13,7 +13,7 @@ import { useActiveSession, useElapsedSeconds } from '@/features/reading/api'
 import { SessionTimer } from '@/features/reading/SessionTimer'
 import { vi } from '@/i18n/vi'
 import { bookColor, tintOverPaper } from '@/lib/color'
-import { authorNames, formatDate, formatDuration, formatMinutes, formatNumber } from '@/lib/format'
+import { authorNames, cn, formatDate, formatDuration, formatMinutes, formatNumber } from '@/lib/format'
 import { useDocumentTitle } from '@/lib/hooks'
 import { useCoverBackdrop } from '@/stores/backdrop-store'
 import type { ActivityEvent, DashboardSummary, UserBook } from '@/types/api'
@@ -259,14 +259,65 @@ function MonthColumn({ data, hasHistory }: { data: DashboardSummary; hasHistory:
       />
       {hasHistory ? (
         <dl className="grid grid-cols-2 gap-x-6 gap-y-7">
-          <MetricDisplay label={vi.insights.readingTime} value={formatMinutes(data.this_month.reading_minutes)} />
+          {/* "6 giờ 38 phút" needs the full width; labels say which figures are this month and which are all-time. */}
+          <MetricDisplay label={vi.insights.readingTime} value={formatMinutes(data.this_month.reading_minutes)} className="col-span-2" />
           <MetricDisplay label={vi.insights.pagesRead} value={formatNumber(data.this_month.pages_read)} />
-          <MetricDisplay label={vi.insights.booksCompleted} value={formatNumber(data.this_month.books_completed)} />
-          <MetricDisplay label={vi.insights.longestStreak} value={formatNumber(data.streak.longest)} unit="ngày" />
+          <MetricDisplay label={vi.dashboard.completedThisMonth} value={formatNumber(data.this_month.books_completed)} />
+          <MetricDisplay label={vi.dashboard.longestStreak} value={formatNumber(data.streak.longest)} unit="ngày" hint={vi.dashboard.allTime} />
         </dl>
       ) : (
         <p className="text-[15px] text-ink-muted">{vi.insights.emptyBody}</p>
       )}
+    </section>
+  )
+}
+
+/** First-run checklist: shown until the first completed session; each step ticks itself from real data. */
+function FirstSteps({ data }: { data: DashboardSummary }) {
+  const done = [
+    Object.values(data.library_counts).some((n) => n > 0),
+    data.totals.sessions > 0,
+    data.goals.length > 0,
+  ]
+  const links = ['/app/discover', '/app/reading', '/app/goals']
+  const next = done.indexOf(false)
+  const t = vi.dashboard.firstSteps
+  return (
+    <section aria-labelledby="first-steps">
+      <p className="eyebrow">{t.eyebrow}</p>
+      <div className="mt-2 flex items-baseline justify-between gap-4">
+        <h2 id="first-steps" className="text-section">
+          {t.title}
+        </h2>
+        <span className="tabular text-small text-ink-muted">{t.progress(done.filter(Boolean).length)}</span>
+      </div>
+      <ol className="mt-6 divide-y divide-line/80 border-y border-line/80">
+        {t.steps.map((step, i) => (
+          <li key={step.title} className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-6">
+            <span
+              aria-hidden
+              className={cn(
+                'inline-flex size-9 shrink-0 items-center justify-center rounded-full font-display text-lg',
+                done[i] ? 'bg-success/15 text-success' : i === next ? 'bg-clay text-paper' : 'border border-line-strong/50 text-ink-muted',
+              )}
+            >
+              {done[i] ? <Check className="size-4" /> : i + 1}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className={cn('block font-display text-[1.1875rem]', done[i] && 'text-ink-muted line-through decoration-1')}>
+                {step.title}
+                {done[i] && <span className="sr-only"> — {t.done}</span>}
+              </span>
+              {!done[i] && <span className="mt-1 block text-[15px] text-ink-muted">{step.body}</span>}
+            </span>
+            {!done[i] && (
+              <ButtonLink to={links[i]} variant={i === next ? 'primary' : 'secondary'} size="sm" className="self-start sm:self-auto">
+                {step.cta}
+              </ButtonLink>
+            )}
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -308,6 +359,8 @@ function DashboardContent({ data }: { data: DashboardSummary }) {
         <LampHero />
       ) : current ? (
         <ContinueReading entry={current} others={data.currently_reading.slice(1)} />
+      ) : !hasHistory ? (
+        <FirstSteps data={data} />
       ) : hasLibrary ? (
         <EmptyState
           icon={<Library className="size-7" aria-hidden />}
@@ -325,7 +378,7 @@ function DashboardContent({ data }: { data: DashboardSummary }) {
       )}
 
       {/* DOM order = small-screen order (notebook → goals/month → log); xl places the aside in its own column. */}
-      <div className="grid gap-16 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:grid-rows-[auto_1fr] xl:gap-x-20">
+      <div className="grid grid-cols-1 gap-16 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:grid-rows-[auto_1fr] xl:gap-x-20">
         {(data.latest_quote || data.latest_entry) && (
           <div className="min-w-0 xl:col-start-1">
             <FromNotebook data={data} timeZone={tz} />

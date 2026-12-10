@@ -29,8 +29,9 @@ function timer(page: Page) {
 test('E2E-01 new user core loop: register → add → read → pause → refresh → resume → finish', async ({ page }) => {
   await register(page, 'Người Đọc Thử')
 
-  // New user sees a useful empty state, not invented numbers.
-  await expect(page.getByRole('heading', { name: 'Hành trình đọc bắt đầu từ một cuốn sách' })).toBeVisible()
+  // New user sees first steps to take, not invented numbers.
+  await expect(page.getByRole('heading', { name: 'Ba bước để bắt đầu' })).toBeVisible()
+  await expect(page.getByText('Đã xong 0/3')).toBeVisible()
 
   await addBookAsReading(page, 'Project Hail Mary')
 

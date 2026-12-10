@@ -165,6 +165,16 @@ def test_highlights_time_of_day_week_over_week_and_category(api, user, ub):
     assert kinds["top_category"]["category"] == "Fantasy"
 
 
+def test_highlights_follow_period(api, user, ub):
+    today = local_today(user)
+    for d in (400, 401, 402):  # well over a year ago, mornings
+        session_on(ub, today - timedelta(days=d), hour=8, seconds=1800)
+    everything = {h["kind"] for h in api.get("/api/v1/insights/highlights/").data["highlights"]}
+    assert {"time_of_day", "top_category"} <= everything
+    assert api.get("/api/v1/insights/highlights/", {"period": "year"}).data["highlights"] == []
+    assert api.get("/api/v1/insights/highlights/", {"period": "x"}).status_code == 400
+
+
 def test_dashboard_latest_quote_and_entry_are_own(api, other_api, user, ub):
     api.post(
         "/api/v1/journal/quotes/",

@@ -63,7 +63,7 @@ export function CompletedShelf({ data, period, timeZone, onShowAllTime }: { data
           )}
         </div>
       ) : (
-        <div className="mt-8 grid gap-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-8 grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
           <div className="min-w-0">
             <Shelf className="w-fit max-w-full min-w-[280px]" contentClassName="no-scrollbar min-h-[236px] gap-[3px] overflow-x-auto pt-8 pr-3 sm:pr-4">
               <ul className="flex items-end gap-[3px]">

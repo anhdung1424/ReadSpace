@@ -21,10 +21,11 @@ export function PublicLayout() {
     <div className="flex min-h-dvh flex-col" data-layout="public" data-section={catalogue ? 'discover' : undefined}>
       <SkipLink />
       <OfflineBanner />
-      <header className="border-b border-line/70">
+      <header className="relative z-10 border-b border-line/70">
         <div className="page-container flex h-16 items-center justify-between gap-4 sm:h-[72px]">
-          <Logo />
-          <nav aria-label={vi.nav.mainNav} className="flex items-center gap-1 sm:gap-2">
+          {/* phone: mark only, so Khám phá + Đăng nhập + Đăng ký fit on one line */}
+          <Logo className="shrink-0 max-sm:[&>span]:hidden" />
+          <nav aria-label={vi.nav.mainNav} className="flex min-w-0 items-center gap-1 sm:gap-2">
             <NavLink
               to="/discover"
               className={({ isActive }) =>
@@ -40,11 +41,12 @@ export function PublicLayout() {
               </ButtonLink>
             ) : (
               <>
-                <NavLink to="/login" className="hidden rounded-full px-3 py-2 text-[15px] hover:text-clay-dark sm:inline-flex">
+                <NavLink to="/login" className="inline-flex rounded-full px-2 py-2 text-[15px] whitespace-nowrap hover:text-clay-dark sm:px-3">
                   {vi.nav.login}
                 </NavLink>
                 <ButtonLink to="/register" size="sm">
-                  {vi.nav.register}
+                  <span className="sm:hidden">{vi.nav.registerShort}</span>
+                  <span className="hidden sm:inline">{vi.nav.register}</span>
                 </ButtonLink>
               </>
             )}

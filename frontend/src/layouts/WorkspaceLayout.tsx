@@ -47,15 +47,16 @@ const NAV: NavItem[] = [
   { to: '/app/insights', label: vi.nav.insights, icon: ChartNoAxesColumn },
 ]
 
+// Phones: the daily loop (library → reading room → journal) up front; browsing the catalogue sits under "Thêm".
 const MOBILE_PRIMARY: NavItem[] = [
   { to: '/app', label: vi.nav.dashboard, icon: LayoutDashboard, end: true },
-  { to: '/app/discover', label: vi.nav.discover, icon: Compass },
   { to: '/app/library', label: vi.nav.library, icon: Library },
+  { to: '/app/reading', label: vi.nav.reading, icon: Timer },
   { to: '/app/journal', label: vi.nav.journal, icon: NotebookPen },
 ]
 
 const MOBILE_MORE: NavItem[] = [
-  { to: '/app/reading', label: vi.nav.reading, icon: Timer },
+  { to: '/app/discover', label: vi.nav.discover, icon: Compass },
   { to: '/app/goals', label: vi.nav.goals, icon: Target },
   { to: '/app/insights', label: vi.nav.insights, icon: ChartNoAxesColumn },
   { to: '/app/settings', label: vi.nav.settings, icon: Settings },
@@ -177,7 +178,7 @@ function Sidebar() {
           {NAV_GROUPS.map((group, g) => (
             <div key={group.label} className="mb-6">
               <div className="relative mb-1.5 h-5" aria-hidden>
-                <p className={cn('absolute pl-6 text-[11px] font-semibold tracking-[0.16em] text-ink-muted/90 uppercase', SIDE_LABEL)}>{group.label}</p>
+                <p className={cn('absolute pl-6 text-[12px] font-semibold tracking-[0.16em] text-ink-muted/90 uppercase', SIDE_LABEL)}>{group.label}</p>
                 {g > 0 && (
                   <span className="absolute top-2.5 left-6 h-px w-6 bg-line-strong/50 transition-opacity group-hover/side:opacity-0 group-focus-within/side:opacity-0" />
                 )}
@@ -250,11 +251,11 @@ function MobileNav() {
   const [moreOpen, setMoreOpen] = useState(false)
   const location = useLocation()
   const { signOut } = useSignOut()
-  const moreActive = MOBILE_MORE.some((i) => location.pathname.startsWith(i.to))
+  const moreActive = MOBILE_MORE.some((i) => location.pathname.startsWith(i.to)) || location.pathname.startsWith('/app/books')
 
   const itemClass = (active: boolean) =>
     cn(
-      'relative flex flex-1 flex-col items-center justify-center gap-1 text-[11px] before:absolute before:top-0 before:h-[2px] before:w-8 before:rounded-b-full',
+      'relative flex flex-1 flex-col items-center justify-center gap-1 text-[12px] before:absolute before:top-0 before:h-[2px] before:w-8 before:rounded-b-full',
       active ? 'font-medium text-[var(--section-accent)] before:bg-[var(--section-accent)]' : 'text-ink-muted',
     )
 

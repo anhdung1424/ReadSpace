@@ -68,7 +68,7 @@ export function BookCard({ book, to, size = 'md', showCategory = true, className
             className="w-full"
           />
           {book.library_entry && (
-            <span className="absolute right-2 bottom-2 z-10 inline-flex items-center gap-1 rounded-full bg-paper/95 px-2 py-0.5 text-[11px] font-medium text-ink shadow-sm">
+            <span className="absolute right-2 bottom-2 z-10 inline-flex items-center gap-1 rounded-full bg-paper/95 px-2 py-0.5 text-[12px] font-medium text-ink shadow-sm">
               <Check className="size-3 text-success" aria-hidden />
               {vi.status[book.library_entry.status]}
             </span>

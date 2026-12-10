@@ -22,7 +22,7 @@ export default function InsightsPage() {
   const overview = useInsightsOverview(period)
   const activity = useActivity(period === 'all' ? 'year' : period)
   const data = overview.data
-  const highlights = useHighlights()
+  const highlights = useHighlights(period)
   const calendar = useReadingCalendar()
 
   const noData = data && data.totals.sessions === 0 && data.totals.books_completed === 0 && period === 'all'

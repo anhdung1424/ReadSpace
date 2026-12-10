@@ -75,7 +75,7 @@ export default function SettingsPage() {
         <ErrorState message={error.message} onRetry={() => void refetch()} />
       ) : (
         <>
-          <section aria-labelledby="profile-heading" className="border-t border-line pt-8">
+          <section aria-labelledby="profile-heading">
             <div className="flex items-center gap-4">
               <Avatar name={me.display_name} className="size-14 text-lg" />
               <div>

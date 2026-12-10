@@ -26,7 +26,7 @@ import { SessionTimer } from '@/features/reading/SessionTimer'
 import { vi } from '@/i18n/vi'
 import { bookColor, tintOverPaper } from '@/lib/color'
 import { authorNames, cn, formatDateTime, formatDuration, formatNumber } from '@/lib/format'
-import { useDocumentTitle } from '@/lib/hooks'
+import { useDocumentTitle, useMediaQuery } from '@/lib/hooks'
 import { ApiError } from '@/services/api-client'
 import { toast } from '@/stores/toast-store'
 import type { ReadingSession } from '@/types/api'
@@ -93,7 +93,7 @@ function StartPanel({ preselect }: { preselect: number | null }) {
   const tint = selected ? tintOverPaper(bookColor(selected.book.cover_color, selected.book.title), 0.26) : undefined
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
       {selected && (
         <form onSubmit={onStart} noValidate className="paper flex flex-col overflow-hidden lg:col-start-2 lg:row-start-1 lg:self-start">
           <div className="flex justify-center px-8 pt-10 pb-8" style={{ backgroundColor: tint }}>
@@ -254,6 +254,8 @@ function ActivePanel({ session, syncedAt, onFinished }: { session: ReadingSessio
   const paused = session.status === 'PAUSED'
   const book = session.user_book.book
   const focus = useFocusMode()
+  // Phones: a smaller book keeps pause/finish/cancel above the bottom nav on first view.
+  const compact = useMediaQuery('(max-width: 639px)')
   const startPct = book.page_count ? Math.min(100, Math.round((session.pages_start * 100) / book.page_count)) : null
 
   return (
@@ -261,7 +263,7 @@ function ActivePanel({ session, syncedAt, onFinished }: { session: ReadingSessio
       ref={focus.ref}
       aria-label={vi.reading.title}
       data-dim={paused}
-      className="lamp-room relative rounded-[var(--radius-panel)] px-6 pt-12 pb-10 sm:px-12 sm:pt-16"
+      className="lamp-room relative rounded-[var(--radius-panel)] px-6 pt-10 pb-10 sm:px-12 sm:pt-16"
     >
       {focus.supported && (
         <button
@@ -275,10 +277,10 @@ function ActivePanel({ session, syncedAt, onFinished }: { session: ReadingSessio
           <span className="sr-only sm:hidden">{focus.active ? vi.reading.exitFocus : vi.reading.enterFocus}</span>
         </button>
       )}
-      <div className="mx-auto grid max-w-4xl items-end gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16">
+      <div className="mx-auto grid max-w-4xl grid-cols-1 items-end gap-7 sm:gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16">
         <div className="flex flex-col items-center">
-          <Book3D book={book} width={170} angle={22} eager />
-          <div className="desk-plank -mt-px w-[220px]" aria-hidden />
+          <Book3D book={book} width={compact ? 120 : 170} angle={22} eager />
+          <div className={cn('desk-plank -mt-px', compact ? 'w-[160px]' : 'w-[220px]')} aria-hidden />
         </div>
         <div className="text-center md:pb-2 md:text-left">
           <AnimatePresence mode="wait" initial={false}>
@@ -297,7 +299,7 @@ function ActivePanel({ session, syncedAt, onFinished }: { session: ReadingSessio
           </AnimatePresence>
           <h2 className="mt-2 text-[26px] leading-tight text-balance sm:text-[32px]">{book.title}</h2>
           <p className="text-paper/70">{authorNames(book.authors)}</p>
-          <SessionTimer seconds={elapsed} paused={paused} className="mt-6 text-[68px] sm:text-[104px]" />
+          <SessionTimer seconds={elapsed} paused={paused} className="mt-4 text-[60px] sm:mt-6 sm:text-[104px]" />
           <p className="tabular mt-1 text-sm text-paper/60">
             {vi.reading.startingPage.toLowerCase()} {session.pages_start}
             {book.page_count ? ` / ${book.page_count}` : ''}
@@ -316,7 +318,7 @@ function ActivePanel({ session, syncedAt, onFinished }: { session: ReadingSessio
             </div>
           )}
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-8 md:justify-start">
             {paused ? (
               <Button variant="inverse" size="lg" onClick={() => resume.mutate(session.id)} loading={resume.isPending} icon={<Play className="size-4" aria-hidden />}>
                 {vi.reading.resume}

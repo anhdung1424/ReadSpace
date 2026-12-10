@@ -205,8 +205,8 @@ def dashboard_summary(request):
     )
 
 
-def _parse_period(request, allowed=PERIODS) -> str:
-    period = request.query_params.get("period", "month")
+def _parse_period(request, allowed=PERIODS, default="month") -> str:
+    period = request.query_params.get("period", default)
     if period not in allowed:
         raise ValidationError({"period": [f"Giá trị hợp lệ: {', '.join(allowed)}."]})
     return period
@@ -333,8 +333,16 @@ def insights_calendar(request):
     return Response(metrics.calendar(request.user, days))
 
 
-@extend_schema(tags=["insights"], responses=dict)
+@extend_schema(
+    tags=["insights"],
+    parameters=[OpenApiParameter("period", str, enum=list(PERIODS), description="Default: all")],
+    responses=dict,
+)
 @api_view(["GET"])
 def insights_highlights(request):
-    """Data-backed observations; only those with enough evidence are returned."""
-    return Response({"highlights": metrics.highlights(request.user)})
+    """Data-backed observations for the period; only those with enough evidence are returned."""
+    user = request.user
+    period = _parse_period(request, default="all")
+    start, end = _period_range(user, period)
+    lower, upper = local_day_bounds(user, start, end) if start else (None, None)
+    return Response({"highlights": metrics.highlights(user, lower, upper)})

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { ReadingGoal } from '@/types/api'
 
-import { expectedShare, paceSentence, windowDays } from './pace'
+import { expectedShare, isOnPace, paceSentence, windowDays } from './pace'
 
 function goal(over: Omit<Partial<ReadingGoal>, 'progress'> & { progress?: Partial<ReadingGoal['progress']> } = {}): ReadingGoal {
   const { progress, ...rest } = over
@@ -30,6 +30,14 @@ describe('goal pace', () => {
   it('expects nothing on the first day and the share of finished days afterwards', () => {
     expect(expectedShare(goal({ progress: { days_remaining: 31 } }))).toBe(0)
     expect(expectedShare(goal({ progress: { days_remaining: 29 } }))).toBeCloseTo(2 / 31)
+  })
+
+  it('is on pace when done, on the first day, or at/above the even-pace share', () => {
+    expect(isOnPace(goal({ progress: { is_complete: true } }))).toBe(true)
+    expect(isOnPace(goal({ progress: { current: 0, days_remaining: 31 } }))).toBe(true)
+    expect(isOnPace(goal({ progress: { current: 76, days_remaining: 29 } }))).toBe(true) // 76/600 ≥ 2/31
+    expect(isOnPace(goal({ progress: { current: 10, days_remaining: 20 } }))).toBe(false)
+    expect(isOnPace(goal({ progress: { is_current_window: false } }))).toBe(false)
   })
 
   it('has no pace for finished or non-current goals', () => {

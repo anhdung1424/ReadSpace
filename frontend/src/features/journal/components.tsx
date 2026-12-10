@@ -211,7 +211,7 @@ export function JournalEntryPreview({ entry, timeZone }: { entry: JournalEntry; 
         <span className="tabular font-display text-[2rem] leading-none tracking-[-0.02em]">
           {formatDate(entry.created_at, timeZone, { day: '2-digit', month: undefined, year: undefined })}
         </span>
-        <span className="mt-1.5 text-[11px] font-medium tracking-[0.12em] text-ink-muted uppercase">
+        <span className="mt-1.5 text-[12px] font-medium tracking-[0.12em] text-ink-muted uppercase">
           {formatDate(entry.created_at, timeZone, { weekday: 'short', day: undefined, month: undefined, year: undefined })}
         </span>
       </time>

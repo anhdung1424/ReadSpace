@@ -187,7 +187,7 @@ function Overview({ entry }: { entry: UserBook }) {
                 <ProgressForm key={entry.current_page} entry={entry} />
               </div>
               <div className="flex flex-col gap-6">
-                <StatusSelect entry={entry} className="max-w-56" />
+                <StatusSelect entry={entry} label={vi.library.status} className="max-w-56" />
                 <div>
                   <p className="mb-1.5 text-sm font-medium">
                     {vi.library.rating} <span className="font-normal text-ink-muted">· {vi.library.ratingHint}</span>
@@ -231,15 +231,16 @@ export default function LibraryBookPage() {
         ) : (
           <>
             <Overview entry={entry} />
-            <div className="mt-20 grid gap-16 lg:grid-cols-2">
-              <Quotes entry={entry} />
+            {/* Quotes are short and often empty, notes run long: pair the sessions log with quotes to balance the columns. */}
+            <div className="mt-20 grid grid-cols-1 gap-16 lg:grid-cols-2">
               <div className="flex flex-col gap-16">
-                <Entries entry={entry} />
+                <Quotes entry={entry} />
                 <section aria-labelledby="sessions-heading">
                   <SectionHeading id="sessions-heading" title={vi.library.sessions} />
                   <Sessions userBookId={entry.id} />
                 </section>
               </div>
+              <Entries entry={entry} />
             </div>
           </>
         )}

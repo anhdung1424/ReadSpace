@@ -139,12 +139,14 @@ class RefreshView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
 
-    @extend_schema(tags=["auth"], request=None, responses={200: AuthResponseSerializer})
+    @extend_schema(tags=["auth"], request=None, responses={200: AuthResponseSerializer, 204: None})
     def post(self, request):
         _require_csrf_header(request)
         raw = request.COOKIES.get(settings.REFRESH_COOKIE_NAME)
         if not raw:
-            return _session_expired()
+            # A guest has no session to restore: that's the normal case on every public page,
+            # not an error (a 401 here put a red line in every visitor's console).
+            return Response(status=status.HTTP_204_NO_CONTENT)
         user_id, token = _decode_refresh(raw)
         user = User.objects.filter(id=user_id, is_active=True).first() if user_id else None
         if user is None:
