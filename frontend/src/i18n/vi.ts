@@ -530,6 +530,8 @@ export const vi = {
     },
     thisMonth: 'Tháng này',
     allTime: 'Từ trước tới nay',
+    completedThisMonth: 'Đọc xong trong tháng',
+    longestStreak: 'Chuỗi ngày đọc dài nhất',
     events: {
       session_completed: 'Đã đọc',
       book_added: 'Đã thêm',

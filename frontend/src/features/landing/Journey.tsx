@@ -324,16 +324,16 @@ export function CardStop({ authed }: { authed: boolean }) {
         >
           <span className="library-card-inner">
             <span className="library-card-face library-card-front">
-              <span className="text-[11px] font-semibold tracking-[0.2em] text-gold uppercase">{vi.landing.journey.cardKicker}</span>
+              <span className="text-[12px] font-semibold tracking-[0.2em] text-gold uppercase">{vi.landing.journey.cardKicker}</span>
               <span className="mt-auto font-display text-[2rem] leading-none">ReadSpace</span>
               <span className="mt-2 text-small text-paper/70">{vi.landing.journey.cardHolder}</span>
-              <span className="mt-6 flex items-end justify-between text-[11px] tracking-[0.14em] text-paper/60 uppercase">
+              <span className="mt-6 flex items-end justify-between text-[12px] tracking-[0.14em] text-paper/60 uppercase">
                 <span>{vi.landing.journey.cardNo}</span>
                 <span className="tabular font-display text-[1.25rem] tracking-normal text-paper normal-case italic">№ 0001</span>
               </span>
             </span>
             <span className="library-card-face library-card-back">
-              <span className="text-[11px] font-semibold tracking-[0.2em] text-clay-dark uppercase">{vi.landing.journey.cardPerks}</span>
+              <span className="text-[12px] font-semibold tracking-[0.2em] text-clay-dark uppercase">{vi.landing.journey.cardPerks}</span>
               <ul className="mt-4 flex flex-col gap-2.5 text-left text-[15px]">
                 {vi.landing.journey.perks.map((p) => (
                   <li key={p} className="flex gap-2.5">

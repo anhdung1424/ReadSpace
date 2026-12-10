@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronRight } from 'lucide-react'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link, useParams } from 'react-router'
 
 import { BackButton } from '@/components/shared/BackButton'
@@ -93,7 +93,7 @@ function QuickFacts({ book }: { book: BookDetail }) {
     <dl className="mt-8 flex flex-wrap border-y border-line">
       {facts.map((f, i) => (
         <div key={f.label} className={`min-w-0 py-3.5 pr-7 ${i > 0 ? 'border-l border-line pl-7' : ''}`}>
-          <dt className="text-[11px] font-semibold tracking-[0.12em] text-ink-muted uppercase">{f.label}</dt>
+          <dt className="text-[12px] font-semibold tracking-[0.12em] text-ink-muted uppercase">{f.label}</dt>
           <dd className="mt-1 max-w-[16rem] truncate font-display text-[1.0625rem]">{f.value}</dd>
         </div>
       ))}
@@ -208,11 +208,18 @@ export default function BookDetailPage() {
         </div>
         <div className="flex min-w-0 flex-col justify-center px-7 py-10 sm:px-10 lg:px-14 lg:py-14">
           {book.categories.length > 0 && (
-            <p className="flex flex-wrap gap-x-3 gap-y-1">
-              {book.categories.map((c) => (
-                <Link key={c.slug} to={`${discover}?category=${c.slug}`} className="eyebrow hover:underline">
-                  {c.name}
-                </Link>
+            <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              {book.categories.map((c, i) => (
+                <Fragment key={c.slug}>
+                  {i > 0 && (
+                    <span aria-hidden className="eyebrow text-ink-muted/60">
+                      ·
+                    </span>
+                  )}
+                  <Link to={`${discover}?category=${c.slug}`} className="eyebrow hover:underline">
+                    {c.name}
+                  </Link>
+                </Fragment>
               ))}
             </p>
           )}

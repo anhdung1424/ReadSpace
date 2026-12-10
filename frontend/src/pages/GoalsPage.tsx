@@ -206,7 +206,7 @@ function GoalRow({ goal, color }: { goal: ReadingGoal; color?: string }) {
   return (
     <li className="float-row -mx-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 px-4 py-8">
       <div className="min-w-0">
-        <p className="mb-2 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-ink-muted uppercase">
+        <p className="mb-2 inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">
           <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: color ?? 'var(--color-line-strong)' }} />
           {vi.metric[goal.metric]} · {vi.period[goal.period]}
         </p>

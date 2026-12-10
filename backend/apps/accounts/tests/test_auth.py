@@ -119,9 +119,10 @@ def test_refresh_requires_csrf_header(anon):
     assert res.status_code == 403
 
 
-def test_refresh_without_cookie_is_401(anon):
+def test_refresh_without_cookie_is_204_no_session(anon):
     res = anon.post("/api/v1/auth/refresh/", **CSRF)
-    assert res.status_code == 401
+    assert res.status_code == 204
+    assert "access" not in (res.data or {})
 
 
 def test_logout_blacklists_refresh_token(anon):

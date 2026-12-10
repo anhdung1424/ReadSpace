@@ -259,10 +259,11 @@ function MonthColumn({ data, hasHistory }: { data: DashboardSummary; hasHistory:
       />
       {hasHistory ? (
         <dl className="grid grid-cols-2 gap-x-6 gap-y-7">
-          <MetricDisplay label={vi.insights.readingTime} value={formatMinutes(data.this_month.reading_minutes)} />
+          {/* "6 giờ 38 phút" needs the full width; labels say which figures are this month and which are all-time. */}
+          <MetricDisplay label={vi.insights.readingTime} value={formatMinutes(data.this_month.reading_minutes)} className="col-span-2" />
           <MetricDisplay label={vi.insights.pagesRead} value={formatNumber(data.this_month.pages_read)} />
-          <MetricDisplay label={vi.insights.booksCompleted} value={formatNumber(data.this_month.books_completed)} />
-          <MetricDisplay label={vi.insights.longestStreak} value={formatNumber(data.streak.longest)} unit="ngày" />
+          <MetricDisplay label={vi.dashboard.completedThisMonth} value={formatNumber(data.this_month.books_completed)} />
+          <MetricDisplay label={vi.dashboard.longestStreak} value={formatNumber(data.streak.longest)} unit="ngày" hint={vi.dashboard.allTime} />
         </dl>
       ) : (
         <p className="text-[15px] text-ink-muted">{vi.insights.emptyBody}</p>

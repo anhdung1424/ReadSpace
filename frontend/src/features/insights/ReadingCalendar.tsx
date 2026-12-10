@@ -85,14 +85,14 @@ export function ReadingCalendar({ data }: { data: Calendar }) {
         <div
           role="img"
           aria-label={summary}
-          className="grid w-full min-w-[660px] gap-[3px] pr-7" /* room for the last month label, which overflows its column */
+          className="grid w-full min-w-[660px] gap-[3px] pr-9" /* room for the last month label, which overflows its column */
           style={{ gridTemplateColumns: `26px repeat(${weeks.length}, minmax(10px, 18px))`, justifyContent: 'space-between' }}
         >
           <span />
           {weeks.map((_, i) => {
             const m = months.find((x) => x.index === i)
             return (
-              <span key={i} className="h-4 overflow-visible text-[10px] whitespace-nowrap text-ink-muted">
+              <span key={i} className="h-4 overflow-visible text-[12px] whitespace-nowrap text-ink-muted">
                 {m?.label ?? ''}
               </span>
             )
@@ -112,7 +112,7 @@ const WEEKDAY = ['T2', '', 'T4', '', 'T6', '', 'CN']
 function Row({ row, weeks }: { row: number; weeks: { date: string; minutes: number; inRange: boolean }[][] }) {
   return (
     <>
-      <span className="self-center text-[10px] leading-3 text-ink-muted">{WEEKDAY[row]}</span>
+      <span className="self-center text-[12px] leading-3 text-ink-muted">{WEEKDAY[row]}</span>
       {weeks.map((w) => {
         const cell = w[row]
         if (!cell.inRange) return <span key={cell.date} className="aspect-square w-full" />

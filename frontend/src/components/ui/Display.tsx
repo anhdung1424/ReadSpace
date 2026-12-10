@@ -1,6 +1,6 @@
 import { Check, ChevronDown, Info, Star } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { vi } from '@/i18n/vi'
 import { cn, initials } from '@/lib/format'
@@ -209,6 +209,21 @@ function ChipLabel<T extends string>({ opt, active }: { opt: ChipOption<T>; acti
   )
 }
 
+const RADIO_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+
+/** Radio-group keys (WAI-ARIA): the group is one Tab stop; arrows/Home/End move focus and select. */
+function onRadioKeys(e: KeyboardEvent<HTMLElement>) {
+  const radios = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role=radio]'))
+  const i = radios.indexOf(document.activeElement as HTMLElement)
+  if (i < 0) return
+  const next =
+    e.key in RADIO_STEP ? (i + RADIO_STEP[e.key] + radios.length) % radios.length : e.key === 'Home' ? 0 : e.key === 'End' ? radios.length - 1 : -1
+  if (next < 0) return
+  e.preventDefault()
+  radios[next].focus()
+  radios[next].click()
+}
+
 /**
  * Single-choice filter rendered as editorial index tabs (text + count, the active one
  * underlined). Always one line ("priority+"): the tabs that fit are shown, the rest move
@@ -282,6 +297,7 @@ export function FilterChips<T extends string>({
   const visible = options.slice(0, fit)
   const hidden = options.slice(fit)
   const activeHidden = hidden.find((o) => o.value === value)
+  const checkedShown = visible.some((o) => o.value === value)
   const choose = (v: T) => {
     onChange(v)
     setOpen(false)
@@ -303,11 +319,21 @@ export function FilterChips<T extends string>({
       </div>
 
       <div ref={barRef} className="-mb-px flex min-w-0 items-stretch gap-6 sm:gap-7">
-        <div role="radiogroup" aria-label={label} className="flex min-w-0 gap-6 sm:gap-7">
-          {visible.map((opt) => {
+        <div role="radiogroup" aria-label={label} onKeyDown={onRadioKeys} className="flex min-w-0 gap-6 sm:gap-7">
+          {visible.map((opt, i) => {
             const active = opt.value === value
+            // one Tab stop: the checked tab, or the first one when the checked option isn't shown (e.g. in "Thêm")
+            const tabbable = checkedShown ? active : i === 0
             return (
-              <button key={opt.value} type="button" role="radio" aria-checked={active} onClick={() => onChange(opt.value)} className={cn(TAB, active ? TAB_ON : TAB_OFF)}>
+              <button
+                key={opt.value}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                tabIndex={tabbable ? 0 : -1}
+                onClick={() => onChange(opt.value)}
+                className={cn(TAB, active ? TAB_ON : TAB_OFF)}
+              >
                 <ChipLabel opt={opt} active={active} />
               </button>
             )
@@ -375,7 +401,7 @@ export function SegmentedControl<T extends string>({
   label: string
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-full border border-line-strong/40 bg-surface/80 p-[3px] backdrop-blur-sm">
+    <div role="radiogroup" aria-label={label} onKeyDown={onRadioKeys} className="inline-flex rounded-full border border-line-strong/40 bg-surface/80 p-[3px] backdrop-blur-sm">
       {options.map((opt) => {
         const active = opt.value === value
         return (
@@ -384,6 +410,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
+            tabIndex={active ? 0 : -1}
             onClick={() => onChange(opt.value)}
             className={cn(
               'h-8 rounded-full px-2.5 text-sm whitespace-nowrap transition-colors sm:px-3.5',

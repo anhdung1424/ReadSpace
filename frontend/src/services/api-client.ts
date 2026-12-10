@@ -69,7 +69,7 @@ export function refreshSession(): Promise<AuthResponse | null> {
           credentials: 'include',
           headers: { 'X-Requested-With': 'ReadSpace' },
         })
-        if (!res.ok) return null
+        if (!res.ok || res.status === 204) return null // 204: no refresh cookie, nothing to restore
         const data = (await res.json()) as AuthResponse
         useAuthStore.getState().setSession(data.access)
         return data
