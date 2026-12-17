@@ -137,6 +137,12 @@
     scroll-padding-top: 72px;
   }
 
+  /* Set by main.tsx while the page scrolls: covers sliding under a still cursor must not fire hover lifts
+     and cover backdrops on every book they pass (halved the frame rate on Discover). */
+  html.is-scrolling main {
+    pointer-events: none;
+  }
+
   dialog::backdrop {
     background: rgb(41 47 39 / 0.45);
     backdrop-filter: blur(2px);
@@ -670,7 +676,8 @@
   .bookcase-item {
     position: relative;
     flex-shrink: 0;
-    transform-style: preserve-3d;
+    /* Flat on purpose: the item still moves in the row's 3D space, but its cover/spine is not split into
+       separate 3D layers. Looks the same and cuts layerization ~60% while covers load (scroll jank). */
     transition:
       transform 460ms var(--ease-out-soft),
       filter 300ms;
